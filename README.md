@@ -131,6 +131,9 @@ If Aurora Store works initially and later shows **`no app details for package: <
 
 ## 4. Path B — Full OS Replacement (LineageOS 22.2 GSI)
 
+> [!CAUTION]
+> **Proceed at Your Own Risk:** Flashing a custom OS and unlocking the bootloader **voids your warranty**, shows an **"orange state"** warning on every boot, and carries a risk of **bricking your tablet** if steps or partitions are mishandled. Because Lava provides no official stock firmware for the `LT4901`, you are solely responsible for any damage or data loss—complete **Phase 0 (Backup)** before proceeding, or use **Path A** if you want zero brick risk.
+
 ### Phase 0: Safety First — Back Up Data & Stock Partitions (`mtkclient`)
 
 > [!IMPORTANT]
