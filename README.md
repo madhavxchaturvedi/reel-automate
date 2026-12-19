@@ -46,7 +46,7 @@ flowchart TD
 | Feature | Path A: Soft Bypass (Stock OS) | Path B1: LineageOS VANILLA | Path B2: LineageOS GAPPS |
 | :--- | :--- | :--- | :--- |
 | **Brick Risk** | None | Low (if backed up first) | Low (if backed up first) |
-| **Wipes Tablet Data?** | No | Yes | Yes |
+| **Wipes Tablet Data?** | Yes (Factory Reset) | Yes | Yes |
 | **Removes MDM Permanently?** | No (returns on factory reset) | Yes | Yes |
 | **Google Play Store** | Disabled (use Aurora Store) | Not included (use Aurora / microG) | Included (needs Play Protect step) |
 | **Banking / Play Integrity** | Usually works | Fails without Magisk + PIF | Fails without Magisk + PIF |
@@ -74,12 +74,49 @@ flowchart TD
 
 ## 3. Path A — Soft Bypass & App Setup (No Flashing)
 
-If you have already bypassed the device restrictions on stock OS by disabling the **Google Play Store** (so the device-management agent does not re-provision), you do **not** need to flash a custom ROM just to install everyday apps.
+This method keeps the stock Android OS intact (zero brick risk) by resetting the tablet, completing initial setup inside **Safe Mode**, and disabling **Google Play Store** before the cloud policy can re-provision.
 
-Instead, use open-source app clients:
-1. **[Aurora Store](https://f-droid.org/packages/com.aurora.store/)** — An anonymous Play Store client that downloads official APKs directly from Google servers without needing Play Store enabled.
-2. **[F-Droid](https://f-droid.org/)** — Trusted repository for free and open-source Android apps.
-3. **[Obtainium](https://github.com/ImranR98/Obtainium)** — Fetches and updates apps directly from their official GitHub/GitLab releases.
+> [!IMPORTANT]
+> **Back Up First:** Step 1 performs a factory reset and erases all data currently on the tablet. Back up anything you want to keep before starting.
+
+### Step 1: Factory Reset via Recovery Mode
+1. **Power off** the tablet completely (hold the **Power** button if needed until it shuts down).
+2. Press and hold **Power + Volume Up** together.
+3. Release **Power** while continuing to hold **Volume Up** until the boot menu appears.
+4. Use **Volume Up** to highlight **Recovery Mode**, then press **Volume Down** to select it.
+5. In Recovery Mode, use **Volume Down** to highlight **Wipe data/factory reset** and press **Power** to confirm.
+6. Use **Volume Down** to select **Factory data reset** and press **Power** to confirm.
+7. When **Reboot system now** appears, press **Power** to restart the tablet.
+
+### Step 2: Boot into Safe Mode at the Welcome Screen
+1. When the tablet boots to the initial **Welcome** screen, **do not** tap Start or proceed with setup yet.
+2. Press and hold the **Power** button until the power menu (**Restart**, **Power off**, **Emergency**) appears.
+3. **Press and hold** (do not just tap) **Restart** on the screen until the **Reboot to safe mode** prompt appears, then tap **OK**.
+
+### Step 3: Complete Initial Setup in Safe Mode
+1. Confirm the **Safe mode** label is visible on the screen.
+2. Tap **Start**, skip connecting to a mobile network, and connect to **Wi-Fi**.
+3. Wait while the tablet finishes its initial setup check in Safe Mode.
+4. When prompted to copy apps & data, tap **Don't copy** and **skip** the Google account sign-in (you can configure apps later).
+5. Tap **Skip** / **Skip anyway** on any remaining prompts, tap **More → Accept → Next**, choose your default search engine, and finish setup to reach the home screen.
+
+### Step 4: Disable Google Play Store & Exit Safe Mode
+1. As soon as you reach the home screen, **immediately** press and hold the **Google Play Store** icon and tap **Disable** before it activates in the background.
+2. Restart the tablet normally to exit Safe Mode.
+
+### Step 5: Verify Restrictions Are Removed
+1. After rebooting into normal mode, open **Settings → Apps / Security → Device Admin Apps** and verify that **Device Policy** is no longer active.
+2. *(Optional)* Enable **Developer Options** (**Settings → About tablet → tap Build number 7×**) and toggle **USB debugging** if you want ADB access.
+
+> [!CAUTION]
+> **Do NOT Re-enable Google Play Store:** The device's management policy is tied to cloud provisioning. Re-enabling Google Play Store (or factory resetting without repeating Safe Mode) will re-apply the restrictions.
+
+### Step 6: Install Apps Safely (Aurora Store, F-Droid, Obtainium)
+Since the Play Store stays disabled, use open-source app clients instead:
+1. Open the built-in browser and download the **[Aurora Store](https://f-droid.org/packages/com.aurora.store/)** APK (allow **Install unknown apps** for the browser when prompted).
+2. Open Aurora Store and choose **Anonymous** login (or a secondary Google account if preferred).
+3. Search for and install your everyday apps directly from Aurora Store.
+4. *(Optional)* Also install **[F-Droid](https://f-droid.org/)** and **[Obtainium](https://github.com/ImranR98/Obtainium)** for open-source apps and direct GitHub updates.
 
 ### Fixing Aurora Store: `no app details for package`
 If Aurora Store works initially and later shows **`no app details for package: <app name>`**, your session token is stale or rate-limited. Fix it safely without resetting the tablet:
