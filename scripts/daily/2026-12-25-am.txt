@@ -1,0 +1,24 @@
+# Bunty part 27, 2026-12-25 morning reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty malhotra
+# set: 28-coaching-class
+# myth: Jitne zyada certificate, utna strong resume.
+# value: HR attachment nahi kholti, link kholti hai. Ek course se ek kaam banao, resume pe uska Drive/GitHub link.
+hook: BUNTY PART 27: 20 CERTIFICATE, 0 CALL?
+Bunty (proud): Ma'am, maine mail mein bees certificate attach kiye hain!
+Malhotra (HR, scrolling, tired): Bees attachment? Kaam kahan hai? [stamp: SKIP]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (clear): Ma'am, Excel course se ek sales dashboard banaya. Resume mein link hai, ek click mein khulega. [card: Certificate nahi, kaam ka link do: Drive ya GitHub]
+Malhotra (clicking, impressed): Khul gaya. Achha bana hai. [ok: SHORTLIST]
+Bunty (whisper): Mere certificate bhi khulte hain... printer mein.
+
+--- description
+20 certificate, phir bhi call nahi? | Resume tips for freshers | Bunty part 27
+Free course ka certificate sabke paas hai. HR dekhna chahti hai ki tum usse kya bana sakte ho.
+Kya karo: ek course se ek chhota kaam banao (Excel dashboard, ek website, ek report). Use Google Drive ya GitHub pe daalo, link sabke liye khula rakho.
+Resume mein ek line: kya banaya + link. Certificates ki lambi list hata do.
+
+Save karo, resume update karte waqt kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#resumetips #certificates #portfolio #fresherjobs #jobtips

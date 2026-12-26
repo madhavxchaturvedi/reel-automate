@@ -1,0 +1,28 @@
+# Bunty part 42, 2027-01-01 evening reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
+# cast: bunty verma
+# set: 26-rooftop-sunset
+# myth: Private job matlab asli naukri nahi.
+# value: Private job kitni pakki hai, ye 3 cheezon se pata chalta hai: salary slip, PF aur health insurance.
+hook: BUNTY PART 42: SARKARI YA PRIVATE?
+Verma (uncle, proud): Mera beta sarkari naukri mein!
+Bunty (polite): Uncle, main private mein hoon.
+Verma (uncle, with pity): Achha... koi baat nahi beta, lag jaayegi. [stamp: PHIR WAHI TAANA]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (calm, smiling): Uncle, salary slip aati hai, PF jama hota hai, health insurance bhi hai. Naukri hi hai. [card: Achhi private job = salary slip + PF + insurance]
+Verma (uncle, leaning in): Insurance bhi? Mere bete ko bhi batana! [ok: UNCLE MAAN GAYE]
+Bunty (whisper): Uncle, ab rishte ki baat karein?
+
+--- description
+Sarkari naukri ya private job, kaunsi achhi? | Private job reality | Bunty part 42
+Sarkari mein job pakki hoti hai. Private mein aage jaldi badh sakte ho. Dono naukri hain.
+Private job lene se pehle ye 3 cheezein poocho:
+1. Salary slip har mahine milegi?
+2. PF jama hoga? UAN number milega?
+3. Health insurance hai? Mummy papa bhi cover hain?
+
+Comment karo: sarkari ya private?
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#sarkarinaukri #privatejob #govtjob #corporatelife #fresherjobs

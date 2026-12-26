@@ -1,0 +1,28 @@
+# Bunty part 66, 2027-01-13 evening reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
+# cast: bunty malhotra
+# set: 31-warehouse
+# myth: 15% hike matlab haath mein 15% zyada.
+# value: Hike CTC pe hota hai. Poocho in-hand kitna badhega aur variable kitna hai, kyunki variable har mahine nahi aata.
+hook: BUNTY PART 66: HIKE MILA, SALARY KAM?
+Malhotra (HR, cheerful): Badhai ho! Pandrah percent hike!
+Bunty (excited): Aaj ki party meri taraf se!
+Bunty (on salary day, confused): Ma'am, haath mein toh pehle se kam aaya! [stamp: JEB KHAALI]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (polite, calm): Thank you ma'am. Isme in-hand kitna badhega? Aur variable kitna hai? Break-up mail kar dijiye. [card: Hike mile toh poocho: "In-hand kitna badhega?"]
+Malhotra (HR, stuck): Achha... phir se dekhte hain. [ok: SACH PATA CHALA]
+Bunty (whisper): Ma'am, party ka bill variable mein daal do.
+
+--- description
+Hike mila phir bhi salary kam kyun aayi? | CTC badha, in-hand nahi | Bunty part 66
+Hike letter mein ye 3 cheezein dekho:
+1. In-hand: "Har mahine account mein kitna aayega?"
+2. Variable: company target pe milta hai, har mahine nahi.
+3. Naye naam: gratuity, insurance ya allowance CTC mein jod diye? Tab CTC badhta hai, jeb nahi.
+Sign karne se pehle HR se poora break-up mail pe maango.
+
+Comment karo: tumhe kitna hike mila tha?
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#salaryhike #appraisal #ctc #inhandsalary #fresherjobs

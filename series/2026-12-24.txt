@@ -1,0 +1,27 @@
+# Roast #22 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" promo episode (git
+# history): no CTA, no job slot.
+title: Interview Roast #22 | Non-CS se tech job
+cast: arjun, riya
+jobs: india-freshers, 0
+funnel: top
+hook: NON-CS SE TECH JOB?
+trial_hook: Not from CS. Can you still get a tech job?
+trial_card: SKILL > BRANCH
+threads: Tum kis branch se ho, aur kaunsi job ke liye try kar rahe ho?
+Arjun (strict): Non-CS branch se tech job mil sakti hai? Riya, tum mechanical se ho na?
+Riya (dramatic, sad): Sir, har job mein likha hai B Tech CS. Main toh gayi.
+Arjun (deadpan): [sfx: scratch] Poori JD padhi, ya CS dekhte hi tab band?
+Riya (embarrassed): ...Tab band.
+Arjun (dry): Neeche padho. Kya maanga hai?
+Riya (thinking, quick): SQL, Python, Excel. Excel aata hai! Plant internship mein machine ka data Excel mein dekhti thi.
+Arjun (interested): Wahi tumhari kahani hai.
+Riya (cheeky): Toh mechanical chhupa doon?
+Arjun (dry): [sfx: rimshot] Nahi. Machine ka data bhi data hai.
+Arjun (calm): Toh haan: JD ki ek skill, uska ek project, aur ek line ki kahani, branch se tech tak kyun.
+
+--- description
+Non CS student tech job | Mechanical to IT job for freshers | Career switch to tech
+Degree CS nahi? Poori job description padho: kai jagah "CS or related" ya sirf skills likhi hoti hain.
+Ek skill jo job maange, us skill ka ek project, aur ek line ki kahani: branch se tech tak kyun.
+
+#noncs #careerswitch #fresherjobs #interviewcomedy #techjobs

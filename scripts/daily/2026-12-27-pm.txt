@@ -1,0 +1,27 @@
+# Bunty part 32, 2026-12-27 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty malhotra
+# set: 14-college-canteen
+# myth: Senior se poocho "interview mein kya poochte hain?"
+# value: Gol sawaal ka gol jawab milta hai. Poocho: "Aapke round mein kaunse 2 sawaal aaye the, aur sab kahan atke?"
+hook: BUNTY PART 32: SENIOR SE KYA POOCHO?
+Bunty (casual): Didi, interview mein kya poochhenge?
+Malhotra (senior, vague): Arre, sab kuch poochte hain. Basics padh lo. [stamp: KOI FAYDA NAHI]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (clear): Didi, aapke technical round mein kaunse do sawaal aaye the? Aur log sabse zyada kahan atakte hain? [card: Senior se poocho: "Aapke round mein kaunse 2 sawaal aaye?"]
+Malhotra (senior, thinking): SQL ka join, aur ek Excel ka sawaal. Wahi pakka karo. [ok: SAHI TAYYARI]
+Bunty (whisper): Didi... answer key bhi milegi?
+
+--- description
+Senior se interview ke sawaal kaise poochhe? | Interview preparation tips | Bunty part 32
+"Kya poochte hain?" ka jawab hota hai "sab kuch". Usse kuch pata nahi chalta.
+Chhota aur seedha poocho:
+1. "Aapke round mein kaunse 2 sawaal aaye the?"
+2. "Log sabse zyada kahan atakte hain?"
+3. "Kitne round the, aur har round kitni der ka?"
+Phir unhi cheezon ki practice karo.
+
+Save karo, senior ko message karne se pehle kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#interviewpreparation #placement #fresherjobs #interviewtips #seniors

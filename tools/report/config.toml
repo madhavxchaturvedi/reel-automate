@@ -1,0 +1,119 @@
+# report: the email sent after each Daily reel run. See report.py.
+
+[report]
+days = 60                         # the stats window (posts published in the last N days)
+to_env = "REPORT_TO"              # recipient; empty = the sender's own address
+smtp_user_env = "SMTP_USER"       # a Gmail address
+smtp_password_env = "SMTP_PASSWORD"  # a Gmail app password (Google account -> Security -> App passwords), not the login
+smtp_host = "smtp.gmail.com"
+smtp_port = 465
+env_files = ["../../.env"]
+# Every Daily reel report adds its numbers here (--save-stats); the next reports show the growth since the report
+# ~24 h and ~7 days ago. Snapshots older than keep_stats_days are dropped.
+stats_file = "../../content/stats-history.json"
+keep_stats_days = 120
+# per platform, the newest N posts go in the mail; the full lists of the window come as an attached HTML file
+rows_in_mail = 10
+# Metric lists below (2026-11-12): add or remove names here, no code change. A metric the API refuses is named once in
+# the mail (with Meta's / Google's reason) and the rest still show; a new one appears as a column or in the account line.
+account_days = 7                  # window for the account totals (Instagram / Facebook Page / Threads / YouTube channel)
+
+[instagram]
+api_version = "v26.0"
+token_env = "IG_ACCESS_TOKEN"
+user_env = "IG_USER_ID"
+# needs the Meta configuration's instagram_manage_insights permission; without it, likes and comments only
+# no "follows" / "profile_visits": the Media Insights API refuses both for reels ((#100) "does not support the follows
+# metric"), which put "Instagram numbers missing" in Fix every night (2026-11-30); profile visits come from the account
+# reels_skip_rate (2026-12-06): % of plays swiped away in the first 3 s, the "swiped away" number of the app
+media_metrics = ["views", "reach", "saved", "shares", "ig_reels_avg_watch_time", "reels_skip_rate"]
+# account totals: where follows are lost (views -> profile visits -> follows); follows_and_unfollows needs 100+ followers
+account_metrics = ["views", "reach", "profile_views", "profile_links_taps", "accounts_engaged", "total_interactions",
+                   "follows_and_unfollows"]
+follow_type_split = ["views", "reach"]   # share of these that came from people who don't follow yet
+
+[facebook]
+api_version = "v26.0"
+token_env = "FB_PAGE_TOKEN"
+page_env = "FB_PAGE_ID"
+# video_insights of a Page reel; any the token can't read are left out (with a note in the mail). Needs read_insights
+# on the Page token. post_impressions_unique (reach) was dropped 2026-11-10: refused for reels even with read_insights.
+reel_metrics = ["blue_reels_play_count", "post_video_avg_time_watched",
+                "post_video_likes_by_reaction_type", "post_video_social_actions"]
+
+# Page totals: "sum" adds up the daily values, "last" takes the newest (running totals)
+[facebook.page_metrics]
+page_follows = "last"
+page_daily_follows_unique = "sum"
+page_views_total = "sum"
+page_post_engagements = "sum"
+page_video_views = "sum"
+
+[threads]
+token_env = "THREADS_ACCESS_TOKEN"
+user_env = "THREADS_USER_ID"
+post_metrics = ["views", "likes", "replies", "reposts", "quotes", "shares"]   # needs threads_manage_insights
+account_metrics = ["views", "likes", "replies", "reposts", "clicks", "followers_count"]
+
+[telegram]
+token_env = "TELEGRAM_BOT_TOKEN"
+channel_env = "TELEGRAM_CHANNEL"
+
+# LinkedIn Page "Isha - Job Shorts" (2026-11-23), read through a Make.com scenario (Custom webhook -> "Get the Follower
+# Statistics" + "Get the Company Share Statistics" -> Webhook response with JSON {followers, impressions, clicks, likes,
+# comments, shares, engagement}). No webhook set: the section is left out.
+[linkedin]
+stats_webhook_env = "MAKE_LINKEDIN_STATS_WEBHOOK"
+api_key_env = "MAKE_LINKEDIN_API_KEY"   # the webhooks' API key (x-make-apikey); "" = none
+organization = "urn:li:organization:144151724"
+page_url = "https://www.linkedin.com/company/144151724/"
+# Per-post stats (2026-11-27): the report sends {"organization", "shares": [post URNs, newest first]} to the stats
+# webhook; the scenario answers per post through LinkedIn's "Get the Statistics of Shares" module (see README).
+# Post URNs come from these, from the stats history (li.post_ids) and from tonight's posted.json.
+max_posts = 20
+seed_posts = [
+  "urn:li:share:7531900869987012609",  # 27 Nov
+  "urn:li:share:7531538732038934528",  # 26 Nov
+  "urn:li:share:7531348566951411712",  # 25 Nov special (How are you)
+  "urn:li:share:7531189502397165568",  # 25 Nov
+  "urn:li:share:7530846060164988928",  # 24 Nov
+]
+
+# the comment -> DM Worker (video-generator/cloudflare/instagram-dm): DMs, button clicks, Telegram joins via the DM link,
+# follows 3 h after a DM. "" = no such section.
+[instagram_dm]
+stats_url = "https://isha-instagram-dm.pk2732004.workers.dev/stats"
+
+[youtube]
+# needs the youtube.readonly scope (authorize.py); without it the email says so
+client_id_env = "YT_CLIENT_ID"
+client_secret_env = "YT_CLIENT_SECRET"
+refresh_token_env = "YT_REFRESH_TOKEN"
+# YouTube Analytics (yt-analytics.readonly): extra columns per Short, and the channel totals
+video_metrics = ["subscribersGained", "shares", "engagedViews"]
+channel_metrics = ["views", "engagedViews", "estimatedMinutesWatched", "averageViewDuration", "subscribersGained", "subscribersLost"]
+
+# The top of the mail (dashboard.py, 2026-11-27): verdict, "look at these first", five numbers against targets,
+# charts, what changed. Targets picked from the November numbers: usual views at 24 h ~1,500-2,400 (target past the
+# ~2k ceiling), best reels ~15-25 saves+shares per 1,000 views, ~0.5 new followers per 1,000 views, ~10-15 s watched
+# of ~33 s, ~4 DMs + 0 link taps a week. Raise them as the account grows.
+[dashboard]
+flop_ratio = 0.5            # yesterday's reel under this share of the usual views at 24 h = "flopped"
+hit_ratio = 1.5
+reels_in_chart = 14
+flat_followers_days = 3
+changes_days = 3            # changes.toml entries and pushed commits this many days back
+
+[dashboard.targets]
+# The "Goals" table (2026-12-01, user: "what can show us we are getting closer to what we need"): a column to read the
+# numbers against, never a warning. Picked from the growth audit of 1 Dec (39 reels: 7.2 likes, 0.5 comments, 5.8 saves,
+# 2.9 shares, 0.5 follows per 1,000 views; YouTube median 25 views, ~35-40% watched). Roast week's win line is half of
+# these for shares (6) and follows (1.5). Raise them as the account grows.
+ig_views_24h = 3000         # median of the week's reels, views at ~24 h
+shares_per_1k = 10          # at ~24 h: what spreads a reel to new people
+saves_per_1k = 10
+comments_per_1k = 2
+followers_per_1k = 3.0      # Instagram followers gained per 1,000 views gained (7 days)
+watch_s = 20                # median average watch time, seconds (about half of a ~40 s reel)
+yt_views = 100              # median views of the week's Shorts
+yt_percent = 70             # median average % of the Short watched (YouTube Analytics)

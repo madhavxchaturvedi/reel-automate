@@ -1,0 +1,40 @@
+# Series "7 Din, 1 Offer", Season 2 "Offer Tak" - Din 9 "Aptitude test" (value episode, no promotion)
+# Rewritten 2026-11-07 with the ig-reel skill: hookscore 83.2 STRONG, beats.py ~39 s.
+# New pairing: Arjun + Riya. Arjun's catchphrase flips: "you're doing it right".
+# Cliffhanger: the result comes tomorrow.
+title: Offer Tak | Din 9: Aptitude test panic
+cast: arjun, riya
+jobs: india-freshers, 0
+hook: QUESTION 1 PE MAT ATKO
+trial_hook: Never get stuck on one aptitude question. Thirty questions, thirty minutes.
+trial_card: 30 QUESTIONS. 30 MINUTES.
+Arjun: Never spend five minutes on question one. Tees sawaal hain.
+Riya (shocked): Par main toh train A, train B pe hi atki hoon!
+Arjun: Tees sawaal, tees minute. Matlab ek sawaal, ek minute.
+Riya: Toh mushkil wala chhod doon?
+Arjun: Do minute mein nahi bana, toh mark kar aur aage badh.
+Riya: Wapas kab aaun?
+Arjun: Pehle saare aasaan. Last ke paanch minute mein marked wale.
+Riya: Aur negative marking?
+Arjun: Instructions padh. Negative hai, toh andha guess mat kar.
+Riya: Aur practice? Sirf ek din bacha hai.
+Arjun: Aaj bees sawaal, timer laga ke. Galat wale dobara.
+Riya: Aur agar fail ho gayi toh?
+Arjun: Toh ek test gaya, career nahi.
+Riya: Do minute, mark, aasaan pehle, instructions.
+Arjun: Bro, ab you're doing it right. Ye us dost ko bhej jiska test kal hai.
+Riya: Kal question one pe nahi atkungi. Follow karo, result kal.
+
+--- description
+Aptitude test tips for placements | Placement preparation | Aptitude test strategy
+Offer Tak | Din 9 🧮
+30 sawaal, 30 minute, aur Riya pehle sawaal pe atki hai. Arjun ke rules:
+1. 2 minute mein nahi bana toh mark karo, aage badho
+2. Pehle saare aasaan, last 5 minute marked wale
+3. Instructions padho: negative marking hai toh andha guess nahi
+4. Aaj 20 sawaal, timer ke saath
+Save karo, test se pehle ek baar dekh lena.
+
+Din 10 kal: result aaya. 😶
+
+#offertak #aptitudetest #placementpreparation #fresherjobs #campusplacement

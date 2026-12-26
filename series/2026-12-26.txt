@@ -1,0 +1,27 @@
+# Roast #24 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" lecture episode (git
+# history): no CTA, no fixed length.
+title: Interview Roast #24 | Aur koi offer hai?
+cast: arjun, riya
+jobs: india-freshers, 0
+funnel: top
+hook: 'KOI AUR OFFER HAI?' KYA BOLEIN?
+trial_hook: "Do you have other offers?" Should you bluff?
+trial_card: JHOOTH = PAKDA
+threads: "Aur koi offer hai?" pe tum kya bologe?
+Arjun (strict): "Aur koi offer hai?" Sach bolein ya thoda bluff? Riya?
+Riya (confident, fast): Haan sir, do offer hain! Bade wale!
+Arjun (deadpan): [sfx: scratch] Achha. Letter bhej do.
+Riya (panicking): Woh... kal hi expire ho gaye. Dono.
+Arjun (dry): Saath mein ye wala bhi. Ek mauka.
+Riya (nervous, fast): Sach ye hai, offer nahi. Do jagah process chal raha hai. Par ye role mere SQL kaam se match karta hai.
+Arjun (interested): ...Ye sun ke achha laga.
+Riya (cheeky): Aur agar sach mein offer hota?
+Arjun (dry): [sfx: rimshot] Toh bolti. Dhamki nahi.
+Arjun (calm): Toh jawab: sach bolo. Process chal raha hai toh woh, aur ye role kyun pasand hai.
+
+--- description
+Do you have any other offers HR question | Other offers answer for freshers | Interview comedy
+Jhootha offer pakda gaya toh ye wala bhi jaayega.
+Koi offer nahi: "Main is role pe focus kar rahi hoon, ye mere skills se match karta hai." Process chal raha hai: "Do jagah process mein hoon, final nahi hua." Offer hai: bolo, par dhamki nahi.
+
+#otheroffers #hrinterview #fresherjobs #interviewcomedy #interviewtips

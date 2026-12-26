@@ -1,0 +1,25 @@
+# Bunty part 30, 2026-12-26 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty arjun
+# set: 43-garage-startup
+# myth: Offer mil gaya, company achhi hi hogi.
+# value: Join se pehle AmbitionBox/Glassdoor reviews mein "salary" padho. Salary late aane wali company ka pata pehle chal jaata hai.
+hook: BUNTY PART 30: SALARY TIME PE AAYEGI?
+Arjun (founder, smooth): Offer pakka! Startup hai, family jaisa mahaul.
+Bunty (happy): Sir, kal se join karta hoon!
+Bunty (three months later, sad): Teen mahine se salary nahi aayi. [stamp: SALARY ATKI]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (clear): Join se pehle AmbitionBox pe reviews padhe. Teen log likh chuke the: salary late aati hai. Main doosra offer dekhungi. [card: Join se pehle: AmbitionBox reviews mein "salary" dhoondo]
+Arjun (uncomfortable): Wo... purani baat hai. [ok: BACH GAYI]
+Bunty (whisper): Family jaisa... ghar pe bhi salary nahi milti.
+
+--- description
+Company join karne se pehle ye check karo | Salary delay red flag | Fresher jobs | Bunty part 30
+AmbitionBox ya Glassdoor pe company ka naam search karo, aur reviews mein "salary" wale reviews padho.
+Ek-do log naraaz ho sakte hain. Par kai log likh rahe hain "salary late aati hai", toh dhyaan do.
+Interview mein ye bhi poocho: "Salary har mahine kis date ko aati hai?"
+
+Save karo, offer aane pe kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#ambitionbox #companyreviews #startupjobs #fresherjobs #jobtips

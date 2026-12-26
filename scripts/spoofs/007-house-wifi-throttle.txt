@@ -1,0 +1,20 @@
+# approved: true
+# category: house
+# situation: house-wifi-throttle
+# left: headshot_op
+# right: bhau
+# set: 05-startup-brick
+hook: PING 999 KAISE AAYA?!
+Headshot OP: Ping 999! Clutch gaya!
+Sur Saab: Shor mat macha, mera gaana upload ho raha!
+Headshot OP (shocked): Tera backup mera rank duba gaya, band kar! [stamp: 999 PING]
+Bhau (calm): Apna router toh subah se band.
+Headshot OP (shocked): Toh main kiske net pe khel raha?!
+Bhau: Padosi ka WiFi. Password badal diya. [card: CHORI KA NET]
+Sur Saab: Mera upload bhi beech mein ruk gaya!
+
+--- description
+999 ping wala house drama | Hinglish comedy
+Headshot OP aur Sur Saab chori ke WiFi pe khel-upload kar rahe the, aur padosi ne password badal diya!
+Us gamer dost ko tag karo jo ping pe sabko gaali deta hai.
+#housecomedy #gamingcomedy #hinglishcomedy #desicomedy #vibekhor

@@ -1,0 +1,27 @@
+# Bunty part 31, 2026-12-27 morning reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty arjun
+# set: 14-college-canteen
+# myth: Senior ko "refer kar do" bolo, ho jaayega.
+# value: Referral form mein job ID daalni padti hai. Job link + ID + resume + 2 line do, senior ka kaam 2 minute ka.
+hook: BUNTY PART 31: REFER KAR DO BHAIYA?
+Bunty (casual, typing): Bhaiya, aapki company mein job hai? Refer kar do please.
+Arjun (senior, busy): Kaunsi job? Job ID ke bina refer hota hi nahi. [stamp: SEEN, NO REPLY]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (polite, clear): Bhaiya, Data Analyst, job ID chaar paanch do ek. Link aur resume bhej rahi hoon, do line mein likha hai main kyun fit hoon. [card: Referral msg: job link + job ID + resume + 2 line]
+Arjun (smiling): Bas copy paste karna hai. Aaj kar deta hoon. [ok: REFERRED]
+Bunty (whisper): Mera job ID... Bunty one two three?
+
+--- description
+Referral kaise maange? Ye message bhejo | Referral tips for freshers | Bunty part 31
+Company ke referral form mein senior ko job ID daalni padti hai. "Koi bhi job" pe refer hota hi nahi.
+Message mein bhejo:
+1. Job ka link aur job ID (career site pe job ke page pe likha hota hai)
+2. Resume PDF
+3. Do line: tum is job ke liye kyun fit ho
+Senior ka kaam 2 minute ka ho jaata hai, toh woh refer kar deta hai.
+
+Save karo, referral maangte waqt kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#referral #jobsearch #fresherjobs #linkedin #jobtips

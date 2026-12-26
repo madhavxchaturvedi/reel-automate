@@ -1,0 +1,29 @@
+# Roast #5: "Do you have any questions for us?". Rewritten 6 Dec on the question loop (user, 2026-12-06: line 1 asks
+# the question the viewer wants answered, fun in the middle, the last line answers it and closes the loop; no CTA, no
+# "Kal", no padding: ~20-25 s when the value fits). The story-loop version with the JOBS CTA is in git history.
+# Arjun (manager, ~113 Hz) + Bunty (~168 Hz): every Bunty line has a high-energy cue (voice check). No invented numbers.
+title: Interview Roast #5 | Do you have any questions for us?
+cast: arjun, bunty
+jobs: india-freshers, 0
+funnel: top
+hook: 'KOI SAWAAL HAI?' KYA POOCHEIN?
+trial_hook: "Any questions for us?" What should a fresher ask here?
+trial_card: KYA POOCHEIN?
+threads: Interview ke end mein "koi sawaal hai?" pe tum kya poochte ho?
+Arjun (smug): "Koi sawaal hai?" Iska sahi jawab kya hai? Bunty?
+Bunty (excited, fast, high): Haan sir! WFH kitne din? Leave kitni? Diwali bonus?
+Arjun (deadpan): [sfx: scratch] Join se pehle hi chhutti plan ho gayi.
+Bunty (panicking, high): Toh bol doon, koi sawaal nahi?
+Arjun (dry): Woh aur bura. Lagega interest hi nahi.
+Bunty (nervous, quick, high): Toh... pehle teen mahine mein mujhe kya karna hoga?
+Arjun (interested): Achha. Ab baat bani.
+Bunty (excited, loud): Toh ab WFH pooch loon?
+Arjun (dry): [sfx: rimshot] Offer ke baad.
+Arjun (calm): Toh jawab: kaam ke baare mein poocho. Pehle teen mahine kya karna hai, aur team abhi kis kaam pe hai.
+
+--- description
+Do you have any questions for us | Interview ke end mein kya poochein | HR interview tips
+Pehla sawaal leave, WFH ya bonus pe nahi. "Koi sawaal nahi" bhi mat bolo.
+Kaam ke baare mein poocho: pehle teen mahine mein kya karna hoga, team abhi kis kaam pe hai.
+
+#interviewquestions #hrinterview #fresherjobs #interviewcomedy #interviewtips

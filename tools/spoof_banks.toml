@@ -1,0 +1,153 @@
+# Vibekhor original cast & category situations (house, tech, fact).
+# Cooldowns tracked in content/spoof-history.json.
+
+[rules]
+situation_cooldown_days = 30
+set_cooldown_days = 3
+min_lines = 6
+max_lines = 9
+max_hook_words = 6
+max_first_line_words = 5
+max_words_per_line = 12
+min_hindi_share = 0.15
+judge_min_score = 7
+# Real-person names, real catchphrases, and real show branding that must never appear in new scripts or descriptions.
+banned_terms = [
+  "qazi", "touqeer", "scout", "scoutop", "scoutr", "tanmay", "yung dsa", "yungdsa",
+  "mc stan", "mcstan", "altaf", "bigg boss", "biggboss", "bada ghar", "badaghar",
+  "rockstar baby", "trp kingg", "slatt", "p-town", "ptown", "rade rapate", "yeda yung",
+  "fridge pe", "80 hazaar", "shemdi", "emiway", "fame gurukul",
+]
+
+[cast.headshot_op]
+name = "Headshot OP"
+header_id = "headshot_op"
+side = "left"
+voice = "Fast, short, game terms (lobby, revive, GG, ping, clutch)"
+job = "Jumps in confidently, gets it wrong"
+never = "Explains calmly"
+catchphrase = "Lobby bhejo isko"
+tags = ["#headshotop", "#gamingcomedy"]
+
+[cast.sur_saab]
+name = "Sur Saab"
+header_id = "sur_saab"
+side = "left"
+voice = "Soft, dramatic, hums original lines (la-la / sur-taal)"
+job = "Turns everything into emotion"
+never = "Quotes real songs"
+catchphrase = "Dil se sur lagao"
+tags = ["#sursaab", "#singerlife"]
+
+[cast.aura_anna]
+name = "Aura Anna"
+header_id = "aura_anna"
+side = "right"
+voice = "Quick Pune slang (bhava, lay bhari, vishay hard, rada, kalti)"
+job = "Asks the viewer's question, hypes"
+never = "Stays formal"
+catchphrase = "Vishay hard bhava"
+tags = ["#auraanna", "#punehumor"]
+
+[cast.bhau]
+name = "Bhau"
+header_id = "bhau"
+side = "right"
+voice = "Dry, deadpan, one punchline of 4 to 7 words"
+job = "Lands the real answer"
+never = "Gets excited"
+catchphrase = "Scene sorted"
+tags = ["#bhau", "#punerap"]
+
+[[sets]]
+id = "10-living-room"
+label = "Shared house living room"
+
+[[sets]]
+id = "14-college-canteen"
+label = "Canteen hangout"
+
+[[sets]]
+id = "09-bedroom-night"
+label = "Late night room"
+
+[[sets]]
+id = "05-startup-brick"
+label = "Studio / brick room"
+
+[[sets]]
+id = "03-reception-lobby"
+label = "Lobby / waiting area"
+
+# ---- HOUSE (original shared-house drama) ----
+[[situations]]
+id = "house-ac-remote-war"
+category = "house"
+title = "AC Remote Control War"
+premise = "One roommate locks the AC at 16 degrees and hides the remote; everyone else is freezing while he claims it is for 'gaming FPS'."
+tags = ["#housecomedy", "#roommates", "#hinglishcomedy", "#desicomedy"]
+
+[[situations]]
+id = "house-chor-maggi"
+category = "house"
+title = "Midnight Kitchen Raid"
+premise = "Someone cooks midnight noodles for himself; two roommates smell it and claim 'tax' until the bowl is empty."
+tags = ["#housecomedy", "#hostellife", "#hinglishcomedy", "#desicomedy"]
+
+[[situations]]
+id = "house-wifi-throttle"
+category = "house"
+title = "4K Download During Match"
+premise = "Ping spikes to 999ms mid-match; turns out one roommate is downloading giant files while blaming 'solar flares'."
+tags = ["#housecomedy", "#gamingcomedy", "#hinglishcomedy", "#desicomedy"]
+
+[[situations]]
+id = "house-duty-swap"
+category = "house"
+title = "Dishwashing Duty Dodge"
+premise = "It is one roommate's turn to wash dishes; he fakes a 'creative jam' and tries to pass the chore off."
+tags = ["#housecomedy", "#roommates", "#hinglishcomedy", "#desicomedy"]
+
+# ---- TECH (verified useful insight inside an argument) ----
+[[situations]]
+id = "tech-force-close-apps"
+category = "tech"
+title = "Force-Closing Apps Battery Myth"
+premise = "Headshot OP swipes away every background app thinking it saves battery; Bhau drops Apple's official rule that force-closing only wastes more power."
+tags = ["#techfacts", "#smartphonetips", "#hinglishcomedy", "#desicomedy"]
+
+[[situations]]
+id = "tech-public-wifi-https"
+category = "tech"
+title = "Free Cafe Wi-Fi Trap"
+premise = "Sur Saab connects to free open Wi-Fi to upload a track and thinks incognito mode hides everything; Bhau exposes what incognito actually does not hide."
+tags = ["#cybersecurity", "#techtips", "#hinglishcomedy", "#desicomedy"]
+
+[[situations]]
+id = "tech-5g-battery-drain"
+category = "tech"
+title = "5G Battery Drain Debate"
+premise = "Headshot OP blames a haunted phone for 20% overnight drain; Aura Anna and Bhau expose 5G tower switching and background sync."
+tags = ["#techhindi", "#battery", "#hinglishcomedy", "#desicomedy"]
+
+# ---- FACT (verified surprising fact inside an argument) ----
+[[situations]]
+id = "fact-banana-radioactive"
+category = "fact"
+title = "Radioactive Banana Bet"
+premise = "Headshot OP eats 4 bananas before a stream and panics when told bananas are slightly radioactive; Bhau drops the real potassium-40 scale."
+tags = ["#factsinhindi", "#sciencefacts", "#hinglishcomedy", "#desicomedy"]
+
+[[situations]]
+id = "fact-honey-never-spoils"
+category = "fact"
+title = "3000-Year-Old Honey Jar"
+premise = "Sur Saab refuses to throw out an old honey jar claiming it is 'vintage music fuel'; Aura Anna thinks it is expired until Bhau lands the archaeology fact."
+tags = ["#didyouknow", "#facts", "#hinglishcomedy", "#desicomedy"]
+
+[[situations]]
+id = "fact-octopus-three-hearts"
+category = "fact"
+title = "Three Hearts Flex"
+premise = "Sur Saab brags he has 'double the heart' of everyone in the house; Bhau shuts him down with the octopus three-hearts biology fact."
+tags = ["#amazingfacts", "#facts", "#hinglishcomedy", "#desicomedy"]

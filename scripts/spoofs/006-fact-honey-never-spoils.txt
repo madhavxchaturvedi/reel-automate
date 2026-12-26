@@ -1,0 +1,22 @@
+# approved: true
+# category: fact
+# situation: fact-honey-never-spoils
+# source: https://en.wikipedia.org/wiki/Honey
+# left: sur_saab
+# right: bhau
+# set: 10-living-room
+hook: SHAHAD EXPIRE HOTA HAI?
+Sur Saab: Paanch saal purana shahad hai!
+Aura Anna: Bhava, pet ka lobby lock hoga! Fek isko!
+Sur Saab: Yeh suron ka amrit hai, kabhi nahi sadta!
+Bhau (calm): Pure shahad mein paani aur acidity kam. [card: Sealed honey: no expiry]
+Sur Saab: Dekha? Mera purana shahad bilkul pure hai!
+Aura Anna: Par dhakkan toh khula hai, bhava...
+Sur Saab (shocked): Kya?! Matlab yeh ferment ho gaya?! [stamp: KHULA DABBA]
+Bhau: Naya le aa, sur laga.
+
+--- description
+Kya shahad kabhi kharab nahi hota? | Fact Hinglish comedy
+Sealed pure honey mein kam moisture aur acidity hoti hai, par khula chhodo toh moisture pakadke ferment ho sakta hai.
+Ye fact pehli baar suna toh share karo!
+#didyouknow #facts #hinglishcomedy #desicomedy #vibekhor

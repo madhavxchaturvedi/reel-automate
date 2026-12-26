@@ -1,0 +1,36 @@
+# youtube-publisher: uploads the day's reel to YouTube as a Short. See publish.py; authorize.py makes the refresh token.
+
+[youtube]
+client_id_env = "YT_CLIENT_ID"          # OAuth client (Desktop app) of the Google Cloud project
+client_secret_env = "YT_CLIENT_SECRET"
+refresh_token_env = "YT_REFRESH_TOKEN"  # from authorize.py; the OAuth app must be "In production" or it dies in 7 days
+env_files = ["../../.env"]              # for runs on the PC; the workflow passes repository secrets instead
+repo = ""                               # set to "<your-github-user>/<your-repo>" when pushing to GitHub
+channel_id = "UCzkawhp8lUuhLH8Ec03dPcw" # Vibe Khor channel ID (locks uploads to this channel)
+
+[video]
+privacy = "public"                      # public | unlisted | private
+category_id = "24"                      # 24 = Entertainment (22 = People & Blogs, 27 = Education)
+language = "hi"                         # title/description and audio language (Hinglish)
+made_for_kids = false
+synthetic_media = false                 # cartoon characters: not "realistic altered or synthetic" content
+title_max = 100                         # YouTube's limit
+description_max = 5000                  # YouTube's limit
+shorts_tag = true                       # adds #Shorts to the title when it fits
+publish_at = ""                         # IST "HH:MM": the upload stays private (scheduled) until then; "" = public at once
+# 2026-11-22 (user): no schedule, the Short goes public with every other platform. Before: 19:00 from 2026-11-14,
+# 18:00 until 2026-11-12, then 08:00 for two days. A time under 15 minutes away publishes at once.
+# SEO (user's notes, 2026-11-16)
+hook_in_title = true                    # title = search line + the hook card in sentence case ("... | Na hardworking. Na passionate.")
+title_target = 60                       # search phrase + what still fits in this many characters (2026-12-23); 0 = fill title_max
+# replaces the "JOBS comment karo ... DM" line: YouTube has no DMs. Links in Shorts descriptions can't be tapped, so it
+# names what to search for ("" = keep the line)
+dm_line = ""
+suggest_tags = true                     # tags = the search phrases + YouTube search-box suggestions + the #hashtags
+tags_max_chars = 450                    # YouTube allows 500
+captions = true                         # caption tracks from the script's own words, after the upload (needs youtube.force-ssl)
+caption_languages = ["hi-Latn", "en"]   # Hinglish (the exact script) and English (translated by Gemini)
+translate_models = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash"]  # tried in turn (503 "high demand" happens)
+thumbnail = true                       # try the Instagram cover frame as thumbnail (needs a Partner Program channel today)
+cover_seconds = 2.2                     # the cover frame when compose.json has no cover_seconds (as [instagram])
+site_url = ""                           # replaces "link in bio" in the description ("" = keep the text)

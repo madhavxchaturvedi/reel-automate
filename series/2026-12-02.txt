@@ -1,0 +1,43 @@
+# Roast week (2-8 Dec 2026, EXPERIMENTS.md): 4 interview roasts, 2 fresher-life skits, 1 money reel. Why: in the niche,
+# animated interview-TIP Shorts die under 1k views, while animated interview COMEDY breaks out (Cartoonwala's first
+# interview skit, 826k); ours got 2.9 shares and 0.5 follows per 1,000 views. The user chose "roast + voice" (2026-12-01).
+# Roast shape: the interviewer asks a real question, the candidate gives the answer everyone gives, it goes worse with each
+# reply (a punch every 3-4 s), then one plain right answer the candidate tries on their own story.
+# Written for the ear (2026-12-01): short lines, fillers, a "..." where a person would pause, each line's delivery in
+# brackets. Paces at ~2.9 words a second (beats.py --wpm 174).
+# The old "Manager round" episode moved to 22 Dec; the 1 Dec reel promised "Kal manager round", so this roast keeps it.
+# Value episode (no promotion).
+title: Interview Roast #1 | Manager round: deadline kal hai
+cast: arjun, bunty
+jobs: india-freshers, 0
+funnel: top
+hook: MANAGER ROUND KA TRAP
+trial_hook: "I'll work all night" sounds great. Your manager hears: you'll hide the problem.
+trial_card: 'RAAT BHAR' = GALAT
+threads: Manager round mein "deadline kal hai, kaam aadha bacha hai, kya karoge?" Tumhara jawab kya hota?
+yt_last: Subscribe karo. Deadline se pehle.
+Arjun (deadpan, strict like a manager): Deadline kal hai, kaam aadha. Kya karoge?
+Bunty (proud, loud): Sir, raat bhar baith ke khatam karunga!
+Arjun (deadpan): Achha. Aur raat bhar mein bhi na hua toh?
+Bunty (unsure, slow): Toh... subah jaldi uth ke?
+Arjun (dry): Aur subah bhi na hua?
+Bunty (panicking, fast): Sir, phir main bimaar pad jaunga. Leave le lunga.
+Arjun (deadpan, slow): Matlab project bhi gaya... aur tum bhi.
+Bunty (small, embarrassed): Haan sir. Dono.
+Arjun (calm, kind): Arre yaar, manager ko hero nahi chahiye. Bas surprise nahi.
+Bunty (confused): Toh bolun kya?
+Arjun (calm, clear): Itna ho gaya, itna bacha. Kal shaam tak de dunga.
+Bunty (trying it, careful): Sir, itna ho gaya, itna bacha... aur raat bhar nahi jaagunga.
+Arjun (amused): Pass. Bas last line mat bolna.
+Arjun (warm): Raat bhar nahi, pehle batao. Kal: relocate karoge?
+Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon. Deadline se pehle.
+
+--- description
+Managerial round interview question for freshers | Deadline miss ho rahi ho toh kya bolein | Manager round tips
+"Raat bhar kaam karunga" sunke manager ko lagta hai tum problem chhupaoge.
+Bolo: itna hua, itna bacha, kab tak doge.
+
+Kal: "Relocate karoge?" ka roast.
+Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#managerialround #interviewtips #fresherjobs #interviewcomedy #placementpreparation

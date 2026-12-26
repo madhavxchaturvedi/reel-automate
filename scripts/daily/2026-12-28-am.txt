@@ -1,0 +1,26 @@
+# Bunty part 33, 2026-12-28 morning reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty arjun
+# set: 15-library
+# myth: Canva ka rangeen, do column wala resume zyada impress karta hai.
+# value: Badi companies resume pehle software (ATS) se padhti hain. Do column, icons, photo wale design ka text ulta-pulta padha jaata hai. Simple ek column, Docs/Word se PDF.
+hook: BUNTY PART 33: CANVA WALA RESUME?
+Bunty (proud): Bhai, Canva wala resume dekho!
+Arjun (HR, reading the screen, confused): Software ne tumhara naam "Skills Python" padha. [stamp: ATS REJECT]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (clear): Badi companies pehle software se resume padhti hain. Isliye simple ek column, bina icon, Google Docs se PDF. [card: Resume: 1 column, no icons, Docs/Word se PDF]
+Arjun (HR, nodding): Ab sab sahi jagah dikh raha hai. [ok: SHORTLIST]
+Bunty (whisper): Par mera resume... sundar tha.
+
+--- description
+Canva resume ya simple resume? ATS friendly resume for freshers | Resume tips | Bunty part 33
+Kai companies resume pehle ek software (ATS) se padhti hain. Do column, table, icons aur photo wale design mein woh text galat padh leta hai, aur tumhari skills chhoot jaati hain.
+Kya karo:
+1. Ek column, simple font, upar se neeche: naam, number, skills, projects, padhai.
+2. Google Docs ya Word mein banao, PDF mein save karo.
+3. Check: PDF se saara text copy karke Notepad mein paste karo. Wahan sahi order mein dikhe, toh software bhi sahi padhega.
+
+Save karo, resume banate waqt kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#atsresume #resumetips #fresherjobs #canvaresume #jobsearch

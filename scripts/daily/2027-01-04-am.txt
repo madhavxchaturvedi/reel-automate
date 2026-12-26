@@ -1,0 +1,27 @@
+# Bunty part 47, 2027-01-04 morning reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
+# cast: bunty verma
+# set: 21-office-pantry
+# myth: Kaam jaldi khatam karo toh boss khush, aur wahin baat khatam.
+# value: Naya kaam mile toh poocho 'inmein se kaunsa rokun?' Isse boss ko tumhara poora load dikhta hai.
+hook: BUNTY PART 47: KAAM JALDI KIYA? GALTI!
+Bunty (proud): Sir, poora kaam khatam!
+Verma (boss, delighted): Wah, itni jaldi? Toh ye teen kaam aur lo!
+Bunty (exhausted): Aur jo subah se chai pe hai, uski salary bhi same? [stamp: INAAM: KAAM]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (calm, polite): Le lungi sir. Par mere paas do kaam pehle se hain. Inmein se kaunsa rokun? [card: Naya kaam mile toh poocho: "Kaunsa rokun?"]
+Verma (boss, thinking): Hmm... ye wala kal dekhte hain. [ok: LOAD KAM]
+Bunty (whisper): Kal se main bhi... dheere type karunga.
+
+--- description
+Office mein kaam jaldi karna galti hai kya? | Extra kaam se kaise bache | Bunty part 47
+Kaam jaldi karo, par boss ko apna poora load dikhao:
+1. Subah apne aaj ke kaam ek message mein likh ke bhejo.
+2. Naya kaam aaye, toh poocho: "Inmein se kaunsa rokun?"
+3. Extra kaam ki list rakho. Appraisal mein yahi kaam aati hai.
+
+Us dost ko bhejo jo poore office ka kaam akele karta hai.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#officelife #corporatelife #boss #extrawork #fresherjobs

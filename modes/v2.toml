@@ -1,0 +1,25 @@
+# V2 mode (Duo): both characters on screen ~850 px (45% height, ~600 px wide) with dimmed listener & reaction face.
+# Usage: python run.py modes/v2.toml modes/bb-spoof-sample.txt --left scout --right mc_stan --visuals off
+
+[run]
+script_file = ""
+left = ""
+right = ""
+hook_card = ""
+visuals = true
+clip = ""
+name = ""
+track = ""
+niche = ""
+format = ""
+platform = ""
+variants = false
+
+[compose.characters]
+both_on_screen = true
+height = 850
+inner_edge = 0.48
+bleed = 0.15
+
+[captions.captions]
+margin_bottom = 940

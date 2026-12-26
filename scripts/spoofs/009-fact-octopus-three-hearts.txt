@@ -1,0 +1,21 @@
+# approved: true
+# category: fact
+# situation: fact-octopus-three-hearts
+# source: https://en.wikipedia.org/wiki/Octopus
+# left: sur_saab
+# right: bhau
+# set: 14-college-canteen
+hook: TEEN DIL AUR NEELA KHOON
+Sur Saab: Mera dil sabse bada hai!
+Aura Anna: Lay bhari! Par octopus se bada hai kya?
+Sur Saab: Machhli se compare mat kar, feelings samajh!
+Bhau (calm): Octopus ke teen dil, neela khoon. [card: 3 Hearts, Blue Blood]
+Sur Saab (shocked): Teen dil?! Mera toh ek nahi sambhalta!
+Aura Anna: Aur tairte waqt uska ek dil rukta! [stamp: BIOLOGY OP]
+Bhau: Tum dono ke paas ek bhi nahi.
+
+--- description
+Octopus ke 3 dil aur neela khoon | Fact Hinglish comedy
+Octopus ke paas teen dil aur copper-based neela khoon hota hai, aur tairte waqt uska main dil ruk jata hai!
+Ye fact pehli baar suna toh share karo!
+#amazingfacts #facts #hinglishcomedy #desicomedy #vibekhor

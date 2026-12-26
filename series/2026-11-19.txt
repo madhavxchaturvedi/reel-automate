@@ -1,0 +1,44 @@
+# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
+# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
+# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
+# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
+# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
+# Ep 5/30 - value episode (no promotion). Length test: short (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
+# Opening test (2026-11-12, 13-20 Nov, 2 reels per kind): NOT A, NOT B, BUT C. Riya's two options (salary, "no
+# questions") are ruled out; the one question interviewers remember is held back a line.
+title: Interview prep | Do you have any questions for us?
+cast: malhotra, riya
+jobs: india-freshers, 0
+funnel: top
+hook: NA SALARY. NA 'NO QUESTIONS'.
+trial_hook: Never leave an interview with zero questions. Ask about the first three months.
+trial_card: 'NO QUESTIONS' = NO JOB
+threads: Interview ke end mein "any questions?" pe tum kya poochte ho?
+yt_last: Subscribe karo, aise aur tips ke liye.
+Riya: Ma'am, any questions pe kya poochun? Salary? Ya no questions?
+Malhotra: Na salary, na no questions. Ek teesra sawaal, jo interviewer ko yaad rehta hai.
+Riya: Kaunsa?
+Malhotra: Is role mein pehle teen mahine kya karna hoga?
+Riya: Bas itna?
+Malhotra: Isse dikhta hai tum kaam ke baare mein soch rahi ho.
+Malhotra: Do aur rakho: team freshers ko kaise sikhati hai? Achha kaam kaisa dikhta hai?
+Riya: Aur salary kab?
+Malhotra: HR round mein. Pehle round mein nahi.
+Riya: Teen mahine, seekhna, achha kaam.
+Malhotra: No questions kabhi nahi. Kal project kaise explain karein.
+Malhotra: Follow karke JOBS comment karo, channel ka link DM mein bhejti hoon.
+
+--- description
+Do you have any questions for us | Questions to ask interviewer as a fresher | Interview tips
+Interview prep ❓
+Na salary, na "no questions". Ye poocho:
+1. Is role mein pehle 3 mahine kya karna hoga?
+Backup:
+2. Team freshers ko kaise sikhati hai?
+3. Is role mein achha kaam kaisa dikhta hai?
+Salary ka sawaal HR round ke liye rakho.
+
+Kal: apna project 3 line mein kaise explain karein.
+Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#interviewtips #interviewquestions #fresherjobs #interviewpreparation #hrinterview

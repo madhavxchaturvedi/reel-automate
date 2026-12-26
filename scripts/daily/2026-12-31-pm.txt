@@ -1,0 +1,27 @@
+# Bunty part 40, 2026-12-31 evening reel (written 2026-12-23 from the breakout-topic study, NICHE.md; rules in WRITING.md).
+# rewrite: v2
+# test: breakout
+# cast: bunty verma
+# set: 18-metro-coach
+# myth: Boss ne shaam ko message kiya toh laptop kholna hi padega.
+# value: Seedha na mat bolo, do option do: aaj raat ya kal 11 baje. Zyada 'urgent' kaam kal tak ruk jaate hain.
+hook: BUNTY PART 40: 6 BAJE URGENT KAAM?
+Verma (boss on phone, casual): Ek chhota sa kaam hai.
+Bunty (tired): Sir, main metro mein hoon. Chhe baj gaye.
+Verma (boss on phone, sweetly): Haan toh laptop kholo na! [stamp: ROZ KA DRAMA]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (calm, polite): Sir, client ko aaj raat chahiye, ya kal subah? Kal gyarah baje tak pakka bhej dungi. [card: "Aaj raat chahiye, ya kal 11 baje tak chalega?"]
+Verma (boss, caught): Arre... client toh Monday ko dekhega. [ok: SHAAM BACH GAYI]
+Bunty (whisper): Sir, toh main bhi Monday ko dekhoon?
+
+--- description
+Boss office ke baad kaam de toh kya bole? | Office ke baad kaam | Bunty part 40
+Seedha "nahi" mat bolo. Boss ko do option do:
+1. "Sir, ye aaj raat chahiye, ya kal 11 baje tak chalega?"
+2. Sach mein urgent ho, toh poocho: "Sabse zaroori hissa kaunsa hai? Wo abhi kar deti hoon."
+3. Kal ka time bola hai, toh kal us time se pehle bhej do. Isi se bharosa banta hai.
+
+Us dost ko bhejo jiska boss 6 baje jaagta hai.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#corporatelife #officelife #boss #worklifebalance #fresherjobs

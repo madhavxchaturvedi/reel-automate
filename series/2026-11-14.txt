@@ -1,0 +1,44 @@
+# Series "7 Din, 1 Offer", Season 2 "Offer Tak" finale - Din 14 "Joining day" (promo episode, 2 of 2 this season)
+# Rewritten 2026-11-07 with the ig-reel skill: hookscore 81.8 STRONG, beats.py ~40 s.
+# Closes both arcs: Bunty joins, Riya (kept applying after her rejection) gets an offer. No open "Monday interview".
+# 2026-11-12: the Season 3 tease is gone (Season 3 was dropped); the bridge is now the Interview prep reels from 15 Nov.
+# Opening test (2026-11-12, 13-20 Nov, 2 reels per kind): RESULT FIRST. Both offers are in the first line, then how
+# (3 a day, fresh jobs the same day, apply on rejection days too). Compare avg watch time / saves / shares with the rest.
+title: Offer Tak | Din 14: Joining day
+cast: riya, bunty
+jobs: india-freshers|bangalore-tech|remote-india, 2
+funnel: bottom
+hook: 2 OFFERS. ROZ SIRF 3 APPLY.
+trial_hook: We both got offers by sending three applications a day, not two hundred.
+trial_card: 200 NAHI. ROZ 3.
+threads: Pehli job ke liye tumne kitni applications bheji thi?
+Bunty: Aaj joining, kal Riya ka offer. Roz sirf teen applications.
+Riya: Laptop mila?
+Bunty: Laptop, ID card, aur free chai. Ab batate hain kaise.
+Riya: Pehla: do sau random nahi, din ke teen sahi jobs.
+Bunty: Doosra: fresh job, din ke din apply. Purani job pe line lambi hoti hai.
+Riya: Teesra: rejection ke din bhi apply. Mera offer usi hafte aaya.
+Bunty (shocked): Usi hafte? Tune bataya bhi nahi!
+Riya: Kal raat hi mail aaya. Fresh jobs kahan se mili, wo bata.
+Bunty: Ek website se. Roz saari career sites se fresh jobs laati hai.
+Riya: Doston ke liye aaj ki do jobs. Pehli, {job1}. [job: 1]
+Riya: Aur doosri, {job2}. [job: 2]
+Bunty: Links description mein. Applications mat gino.
+Riya: Roz teen. Follow karo, kal se interview ke sawaal.
+
+--- description
+Fresher first job joining day | Fresher jobs 2026 | Off campus jobs India
+Offer Tak | Din 14 🎉
+Do offers, roz sirf 3 applications se. Bunty ki joining ho gayi, aur Riya ka offer kal raat aaya. 🎉
+Kaise:
+1. 200 random nahi, din ke 3 sahi jobs
+2. Fresh job pe, din ke din apply
+3. Rejection ke din bhi apply
+
+Jobs in this episode:
+{jobs}
+
+Kal se: interview ke sawaal, ek reel mein ek. Follow karo.
+Fresh jobs from company career pages, every day: link in bio.
+
+#offertak #fresherjobs #firstjob #joiningday #offcampusjobs

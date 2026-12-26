@@ -1,0 +1,25 @@
+# V1 mode (Solo): 1 active character ~1050 px (55% height, ~800 px wide); all other rules identical to V2.
+# Usage: python run.py modes/v1.toml modes/bb-spoof-sample.txt --left scout --right mc_stan --visuals off
+
+[run]
+script_file = ""
+left = ""
+right = ""
+hook_card = ""
+visuals = true
+clip = ""
+name = ""
+track = ""
+niche = ""
+format = ""
+platform = ""
+variants = false
+
+[compose.characters]
+both_on_screen = false
+height = 1050
+inner_edge = 0.74
+bleed = 0.10
+
+[captions.captions]
+margin_bottom = 1100

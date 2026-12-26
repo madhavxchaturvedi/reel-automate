@@ -1,0 +1,292 @@
+{
+  "days": [
+    {
+      "date": "2026-10-30",
+      "track": "product_pitch",
+      "format": "two-minute-setup",
+      "niche": "india-freshers",
+      "platform": "landing",
+      "cast": "arjun+riya",
+      "job_ids": [
+        "d73a49f2b59e915bde3efd0c7ae30944"
+      ],
+      "companies": [
+        "Zanskar"
+      ],
+      "premise": "ai-interviewer",
+      "hook": "replacement",
+      "dynamic": "learner-bites-back"
+    },
+    {
+      "date": "2026-10-31",
+      "track": "job_drop",
+      "format": "top-drop",
+      "niche": "marketing",
+      "platform": "api-market",
+      "cast": "arjun+bunty",
+      "job_ids": [
+        "d52ae23780eb1990910e982431dc5f4c",
+        "e2eebde44bafdb05218825d6a79ed439",
+        "68c7ba24ea353861a8902bbaf8cc1895"
+      ],
+      "companies": [
+        "Xapads - Join Our Global AdTech Innovation Team",
+        "Orion Innovation",
+        "Monks"
+      ],
+      "premise": "data-science-hype",
+      "hook": "flop-record",
+      "dynamic": "expert-caught-out"
+    },
+    {
+      "date": "2026-11-01",
+      "track": "product_pitch",
+      "format": "using-ai-wrong",
+      "niche": "data-ai",
+      "platform": "make",
+      "cast": "malhotra+bunty",
+      "job_ids": [
+        "6a8c264775aa8d0f0f467f848e857a48"
+      ],
+      "companies": [
+        "Perficient"
+      ],
+      "premise": "chatgpt-job-list",
+      "hook": "the-steal",
+      "dynamic": "news-anchor"
+    },
+    {
+      "date": "2026-11-02",
+      "track": "job_drop",
+      "format": "number-shock",
+      "niche": "india-freshers",
+      "platform": "zyla",
+      "cast": "arjun+bunty",
+      "job_ids": [
+        "e7019b4d45b7020ff4aca2eb002bfba3",
+        "0503a46849e6ec9e6574563acfca1d81"
+      ],
+      "companies": [
+        "ZoomInfo Technologies",
+        "Vecmocon"
+      ],
+      "premise": "weekend-applying",
+      "hook": "contrarian-flip",
+      "dynamic": "both-vs-system"
+    },
+    {
+      "date": "2026-11-02",
+      "track": "job_drop",
+      "format": "guess-the-company",
+      "niche": "product-managers",
+      "platform": "n8n",
+      "cast": "riya+verma",
+      "job_ids": [
+        "d2e89fec03928bfe353e4ef6b1ab388a",
+        "a279a0184812ba057c374d7bd6c27cf4"
+      ],
+      "companies": [
+        "Ukg",
+        "Jll"
+      ],
+      "premise": "tell-me-about-yourself",
+      "hook": "nobody-tells-you",
+      "dynamic": "therapy-session"
+    },
+    {
+      "date": "2026-11-03",
+      "track": "job_drop",
+      "format": "top-drop",
+      "niche": "india-freshers",
+      "platform": "apify-mcp",
+      "cast": "malhotra+bunty",
+      "job_ids": [
+        "dd97be0da3e28882232802afa2327ece"
+      ],
+      "companies": [
+        "HG Conn Merchants"
+      ],
+      "premise": "company-career-page-secret",
+      "hook": "the-statistic",
+      "dynamic": "quiz-show"
+    },
+    {
+      "date": "2026-11-04",
+      "track": "job_drop",
+      "format": "company-spotlight",
+      "niche": "india-freshers",
+      "platform": "apify",
+      "cast": "riya+bunty",
+      "job_ids": [
+        "9508b0cf89331f0f25e6fc7020459971",
+        "97d0f9d62bfed72fba8cb2bd59d79b0e"
+      ],
+      "companies": [
+        "Pwc",
+        "Pwc"
+      ],
+      "premise": "sales-hesitation",
+      "hook": "numbered-favourite",
+      "dynamic": "learner-bites-back"
+    },
+    {
+      "date": "2026-11-04",
+      "track": "job_drop",
+      "format": "guess-the-company",
+      "niche": "india-freshers",
+      "platform": "landing",
+      "cast": "malhotra+riya",
+      "job_ids": [
+        "47b02709eacd6bbff14a51bb875a8726"
+      ],
+      "companies": [
+        "Zono"
+      ],
+      "premise": "wfh-family",
+      "hook": "if-this-then-watch",
+      "dynamic": "detective"
+    },
+    {
+      "date": "2026-11-05",
+      "track": "job_drop",
+      "format": "number-shock",
+      "niche": "india-freshers",
+      "platform": "api-market",
+      "cast": "arjun+bunty",
+      "job_ids": [
+        "c6ba4537ce79b0458044ab2193f6a28c"
+      ],
+      "companies": [
+        "Zeni"
+      ],
+      "premise": "chatgpt-cover-letter",
+      "hook": "cost-confession",
+      "dynamic": "classic-roast"
+    },
+    {
+      "date": "2026-11-06",
+      "track": "job_drop",
+      "format": "top-drop",
+      "niche": "india-freshers",
+      "platform": "make",
+      "cast": "malhotra+bunty",
+      "job_ids": [
+        "4879776441a0f661521eded4cdc4cc6e"
+      ],
+      "companies": [
+        "Carl Zeiss Meditec"
+      ],
+      "premise": "five-years-question",
+      "hook": "insider-leak",
+      "dynamic": "flashback"
+    },
+    {
+      "date": "2026-11-07",
+      "track": "job_drop",
+      "format": "company-spotlight",
+      "niche": "india-freshers",
+      "platform": "rapidapi",
+      "cast": "bunty+verma",
+      "job_ids": [
+        "8e02e267f4de73063b61dbf758019eae"
+      ],
+      "companies": [
+        "Q-Med Uppsala"
+      ],
+      "premise": "intern-coffee",
+      "hook": "receipt",
+      "dynamic": "news-anchor"
+    },
+    {
+      "date": "2026-11-13",
+      "track": "job_drop",
+      "format": "guess-the-company",
+      "niche": "india-freshers",
+      "platform": "zyla",
+      "cast": "bunty+verma",
+      "job_ids": [
+        "efeeb24af04c9cf9f2cb2869373e2105"
+      ],
+      "companies": [
+        "Zebra"
+      ],
+      "premise": "first-salary-plans",
+      "hook": "numbered-favourite",
+      "dynamic": "detective"
+    },
+    {
+      "date": "2026-11-14",
+      "track": "job_drop",
+      "format": "top-drop",
+      "niche": "india-freshers",
+      "platform": "n8n",
+      "cast": "riya+bunty",
+      "job_ids": [
+        "950bc633d31662bef0248f833da34787",
+        "65ade4b336ba1a4164e247035957a1f1"
+      ],
+      "companies": [
+        "Wells Fargo Bank",
+        "Theapexgroup"
+      ],
+      "premise": "placement-season-panic",
+      "hook": "the-objection",
+      "dynamic": "news-anchor"
+    },
+    {
+      "date": "2026-11-18",
+      "track": "job_drop",
+      "format": "guess-the-company",
+      "niche": "india-freshers",
+      "platform": "zyla",
+      "cast": "arjun+bunty",
+      "job_ids": [
+        "e6a6279f6565890cddd14d25c58cf65a"
+      ],
+      "companies": [
+        "Home | Jobbasket"
+      ],
+      "premise": "linkedin-cringe",
+      "hook": "the-steal",
+      "dynamic": "challenge"
+    },
+    {
+      "date": "2026-11-22",
+      "track": "job_drop",
+      "format": "company-spotlight",
+      "niche": "india-freshers",
+      "platform": "make",
+      "cast": "arjun+riya",
+      "job_ids": [
+        "1b4f8ea2fe2ca224fb13b26dff2b0e2e"
+      ],
+      "companies": [
+        "Wipro"
+      ],
+      "premise": "layoff-fear",
+      "hook": "cost-confession",
+      "dynamic": "flashback"
+    },
+    {
+      "date": "2026-11-23",
+      "track": "job_drop",
+      "format": "top-drop",
+      "niche": "support-india",
+      "platform": "landing",
+      "cast": "arjun+bunty",
+      "job_ids": [
+        "5068a60ea736abad54bb32bca6a84827",
+        "e27f852c98e252f9258fbc7aa6c59860",
+        "e1b5a04df019274f5650673c825d3a61"
+      ],
+      "companies": [
+        "UST",
+        "Microsoft",
+        "HDFC Bank"
+      ],
+      "premise": "mass-recruiter-wait",
+      "hook": "before-after",
+      "dynamic": "both-vs-system"
+    }
+  ]
+}

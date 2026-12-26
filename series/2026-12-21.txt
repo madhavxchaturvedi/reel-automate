@@ -1,0 +1,28 @@
+# Roast #19 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" promo episode (git
+# history): no CTA, no job slot. Arjun + Bunty: every Bunty line high-energy. The scam offer's amounts are the
+# scammer's story, not a claim of ours.
+title: Interview Roast #19 | Remote job: asli ya scam?
+cast: arjun, bunty
+jobs: india-freshers, 0
+funnel: top
+hook: REMOTE JOB: ASLI YA SCAM?
+trial_hook: A remote job asks for a registration fee. Real or scam?
+trial_card: FEE = SCAM
+threads: Kabhi aisi job offer aayi jisme paise maange gaye? Kya kiya?
+Arjun (strict): Remote job asli hai ya scam, kaise pata karein? Bunty, tumhe kya offer aaya?
+Bunty (excited, loud, high): Ghar baithe pachaas hazaar mahina! Bas do hazaar registration!
+Arjun (deadpan): [sfx: scratch] Salary se pehle fee? Ye job nahi, donation hai.
+Bunty (shocked, high): Par HR bahut friendly thi!
+Arjun (dry): Interview kaise hua?
+Bunty (nervous, quick, high): WhatsApp pe chat. Na video, na kisi ka naam.
+Arjun (slow): Aur company ki website pe ye job hai?
+Bunty (panicking, high): Website... ek Google form hai.
+Arjun (dry): [sfx: rimshot] Google form pe toh shaadi ke RSVP hote hain.
+Arjun (calm): Toh pehchaan: paise maange, interview sirf chat pe, ya career site pe job nahi. Ek bhi dikhe, toh bhaago.
+
+--- description
+Work from home job scam signs | Remote jobs for freshers India | Fake job alert
+Remote job ke teen red flag: kisi bhi naam pe paise (training fee, kit, registration), interview sirf chat pe (na video, na naam), aur company ki apni career site pe job hai hi nahi.
+Asli company tumse paise nahi leti.
+
+#jobscam #remotejobs #fresherjobs #interviewcomedy #fakejobalert

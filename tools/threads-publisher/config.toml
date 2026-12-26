@@ -1,0 +1,27 @@
+# threads-publisher: the day's jobs (or the reel) on Threads (@isha.07007). See publish.py; the token comes from get_token.py.
+
+[threads]
+# What goes up (user, 2026-12-05: "threads me bhi reel post ki jagah linkedin jesi hiring post"): "jobs" = the day's
+# jobs in tools/jobs-post's format as a thread of text posts (no reel needed; 2026-12-08); "reel" = the reel as a video
+# post (old way)
+post_as = "jobs"
+jobs = 5                             # the day's jobs (daily-jobs.json from the Telegram jobs step)
+jobs_tag = "#fresherjobs"            # Threads' one topic tag, added only when it fits the 500 characters
+token_env = "THREADS_ACCESS_TOKEN"   # 60-day token; never printed
+user_env = "THREADS_USER_ID"
+env_files = ["../../.env"]           # for runs on the PC; the workflow passes repository secrets instead
+token_expires = "2027-01-08"         # written by get_token.py (60 days from 2026-11-09); the report warns 14 days before
+text_max = 500                       # Threads' limit for a post's text
+# 9 Dec 2026: a reply made a second after the first post was refused as spam (code 1, subcode 2207051)
+reply_wait_seconds = 20              # pause before each reply of the jobs thread
+reply_retry_seconds = 90             # a refused reply is tried once more after this
+site_url = "https://ats-jobs-api.pk2732004.workers.dev"  # replaces "link in bio" ("" = keep the text)
+# An episode with a 'threads:' line posts only that question (folder/threads.txt) with the video, no description.
+# true adds the description's first hashtag as the topic tag (how Threads files a post under a topic); false = question only.
+question_topic_tag = true
+repo = "Pratham2703005/clips-generator"   # when GITHUB_REPOSITORY isn't set (runs on the PC)
+release_tag = "reel-uploads"         # public release that holds a reel for a few minutes while Threads fetches it
+
+[poll]
+every_seconds = 10
+max_minutes = 10

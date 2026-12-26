@@ -1,0 +1,568 @@
+# Daily reel: started twice a day by the VM cron (slot am ~06:30 IST, pm ~16:40 IST), keeps the reel as a downloadable artifact, posts it
+# (Instagram reel + story, YouTube Short) and emails a report.
+# Run it by hand from Actions -> Daily reel -> Run workflow: every choice is in that form (no file to upload).
+# Before the first run (see README.md, "GitHub setup"):
+#   - repository secrets: GEMINI_API_KEY, GROQ_API_KEY, JOB_FEED_API_KEY
+#   - a release tagged `backgrounds` with the processed clips (clip1.mp4, clip2.mp4, clip3.mp4) attached as assets
+name: Daily reel
+run-name: Daily reel${{ inputs.slot && inputs.slot != 'none' && format(' ({0})', inputs.slot) || '' }}
+
+on:
+  # No GitHub schedule (user, 2026-12-13): the VM's cron starts this workflow (/etc/cron.d/job-shorts ->
+  # /opt/job-shorts/trigger.sh am|pm: 06:30 + 08:30 IST am, 16:40 + 17:15 IST pm, nightly=true so the gate lets one reel
+  # per slot through). GitHub's own schedule started late or not at all (none on 13 Dec 2026).
+  workflow_dispatch:
+    inputs:
+      nightly:
+        description: "Set by the VM cron: make the reel only if no other run made one in this slot (or today, without a slot)"
+        type: boolean
+        default: false
+      slot:
+        description: "Reel slot (2 a day, 2026-12-13): am = 00:00-12:00 IST, pm = 12:00-24:00 IST. With a slot, scripts/daily/<date>-<slot>.txt is used when it exists (fix mode); pm without that file makes no reel"
+        type: choice
+        options: [none, am, pm]
+        default: none
+      mode:
+        description: "Mode: ats = fully automatic; custom = your script and choices below; fix = the fix format (modes/fix.toml)"
+        type: choice
+        options: [ats, custom, fix]
+        default: ats
+      script:
+        description: "Your script (custom). One line, lines split by ' | ', e.g.  hook: ZERO CALLS | Riya: Ma'am, call kyun nahi aata? | Malhotra (shocked): Kyunki... [show: https://...]   Empty = AI writes it"
+        type: string
+        default: ""
+      hook:
+        description: "On-screen hook card for your script (6 words max; a 'hook:' line in the script wins)"
+        type: string
+        default: ""
+      left:
+        description: "Left character (the one who knows)"
+        type: choice
+        options: [auto, arjun, bunty, riya, verma, malhotra]
+        default: auto
+      right:
+        description: "Right character (the one who learns)"
+        type: choice
+        options: [auto, arjun, bunty, riya, verma, malhotra]
+        default: auto
+      series:
+        description: "Use today's series episode (series/<date>.txt) when there is one; off = AI script"
+        type: boolean
+        default: true
+      visuals:
+        description: "Screenshots of real pages (job pages, product pages, [show: URL])"
+        type: boolean
+        default: true
+      clip:
+        description: "Background clip"
+        type: choice
+        options: [random, clip1.mp4, clip2.mp4, clip3.mp4]
+        default: random
+      track:
+        description: "AI script: track"
+        type: choice
+        options: [auto, job_drop, product_pitch]
+        default: auto
+      niche:
+        description: "AI script: job niche"
+        type: choice
+        options: [auto, india-freshers, remote-india, remote-worldwide, bangalore-tech, data-ai, design-ux, product-managers, sales-sdr, marketing, support-india, big-companies]
+        default: auto
+      format:
+        description: "AI script: format"
+        type: choice
+        options: [auto, top-drop, guess-the-company, company-spotlight, number-shock, using-ai-wrong, direct-link-myth, two-minute-setup]
+        default: auto
+      platform:
+        description: "AI script: where the CTA points"
+        type: choice
+        options: [auto, landing, apify, apify-mcp, n8n, make, rapidapi, api-market, zyla]
+        default: auto
+      settings:
+        description: "Any other setting, split by ';'  e.g.  voice.voice.target_wps=3.6; captions.captions.size=110; compose.panel.scroll=120; compose.overlay.enabled=false  (keys as in config.toml / tools/*/config.toml)"
+        type: string
+        default: ""
+      name:
+        description: "Output name for your script (default: custom-<date>)"
+        type: string
+        default: ""
+      instagram_reel:
+        description: "Instagram: post the reel (the nightly cron always posts reel, story and Short)"
+        type: boolean
+        default: true
+      instagram_story:
+        description: "Instagram: post the same video as a story"
+        type: boolean
+        default: true
+      youtube:
+        description: "YouTube: upload as a Short"
+        type: boolean
+        default: true
+      facebook:
+        description: "Facebook: post as a Reel on the Page"
+        type: boolean
+        default: true
+      threads:
+        description: "Threads: the day's 5 jobs + Telegram link (or the reel: post_as in its config.toml)"
+        type: boolean
+        default: true
+      telegram:
+        description: "Telegram: post to the channel"
+        type: boolean
+        default: true
+      linkedin:
+        description: "LinkedIn Page: the day's 5 jobs + Telegram link (text, image or video: post_as in config.toml)"
+        type: boolean
+        default: true
+      save_history:
+        description: "Record this reel's jobs and ideas in content/history.json (so they don't repeat)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # to commit content/history.json and content/stats-history.json
+  actions: read     # the gate job looks at today's other runs
+
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
+jobs:
+  # A nightly run (the cron, or the job feed refresh's nightly=true) makes the reel only if no other run did today (IST),
+  # also when that one failed: a fallback slot or a second refresh in a day never posts a second reel or spends a second
+  # Gemini voice call. A run by hand always goes ahead.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        run: |
+          DAY=$(TZ=Asia/Kolkata date +%F)
+          # a pm slot makes a reel only from its own script (scripts/daily/<date>-pm.txt): no second AI reel in a day
+          if [ "$SLOT" = pm ] && ! gh api "repos/$GITHUB_REPOSITORY/contents/scripts/daily/$DAY-pm.txt?ref=$GITHUB_SHA" --silent 2>/dev/null; then
+            echo "no scripts/daily/$DAY-pm.txt: no pm reel today"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$NIGHTLY" != true ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # the window this run's reel belongs to: the IST day, or with a slot its half (am 00:00-12:00, pm 12:00-24:00)
+          since=$(date -u -d "$DAY 00:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
+          until=$(date -u -d "$DAY 00:00 +0530 +1 day" +%Y-%m-%dT%H:%M:%SZ)
+          [ "$SLOT" = am ] && until=$(date -u -d "$DAY 12:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
+          [ "$SLOT" = pm ] && since=$(date -u -d "$DAY 12:00 +0530" +%Y-%m-%dT%H:%M:%SZ)
+          # a slot counts only its own runs ("Daily reel (am)"), so a preview or test run by hand never blocks a slot's reel
+          title=""; [ "$SLOT" = am ] || [ "$SLOT" = pm ] && title="Daily reel ($SLOT)"
+          for id in $(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-reel.yml --created "$since..$until" --limit 40 --json databaseId,displayTitle \
+                --jq ".[] | select(\"$title\" == \"\" or .displayTitle == \"$title\") | .databaseId"); do
+            [ "$id" = "$RUN_ID" ] && continue
+            made=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json jobs --jq '[.jobs[] | select(.name == "reel" and .conclusion != "skipped")] | length')
+            if [ "${made:-0}" -gt 0 ]; then
+              echo "Run $id already made this window's reel ($since..$until): skipping"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          done
+          echo "No reel made in $since..$until: this run makes it"; echo "run=true" >> "$GITHUB_OUTPUT"
+        env:
+          NIGHTLY: ${{ github.event_name == 'schedule' || inputs.nightly }}
+          RUN_ID: ${{ github.run_id }}
+          SLOT: ${{ inputs.slot }}
+          GH_TOKEN: ${{ github.token }}
+
+  reel:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      JOB_FEED_API_KEY: ${{ secrets.JOB_FEED_API_KEY }}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      # the form's values reach the shell only as environment variables (never pasted into the script)
+      IN_MODE: ${{ inputs.mode || 'ats' }}
+      IN_SCRIPT: ${{ inputs.script }}
+      IN_HOOK: ${{ inputs.hook }}
+      IN_LEFT: ${{ inputs.left }}
+      IN_RIGHT: ${{ inputs.right }}
+      IN_SERIES: ${{ inputs.series }}
+      IN_VISUALS: ${{ inputs.visuals }}
+      IN_CLIP: ${{ inputs.clip }}
+      IN_TRACK: ${{ inputs.track }}
+      IN_NICHE: ${{ inputs.niche }}
+      IN_FORMAT: ${{ inputs.format }}
+      IN_PLATFORM: ${{ inputs.platform }}
+      IN_SETTINGS: ${{ inputs.settings }}
+      IN_NAME: ${{ inputs.name }}
+      IN_SAVE_HISTORY: ${{ github.event_name == 'schedule' || inputs.save_history }}
+      IN_SLOT: ${{ inputs.slot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50   # the report's "what changed" lists the commits of the last few days
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # Usually ~15 s. 2026-11-06 the Ubuntu mirror hung and this step sat 23+ min, so apt gets 3 min and then a static
+      # build from GitHub (BtbN, with libass for the captions) is used instead.
+      - name: FFmpeg
+        timeout-minutes: 8
+        run: |
+          if ! timeout 180 bash -c 'sudo apt-get update -q -o Acquire::Retries=3 -o Acquire::http::Timeout=20 && sudo apt-get install -y -q -o Acquire::Retries=3 ffmpeg'; then
+            echo "::warning::apt was slow or failed; using a static ffmpeg build"
+            curl -fsSL --retry 3 -o /tmp/ffmpeg.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
+            sudo tar -xJf /tmp/ffmpeg.tar.xz -C /opt
+            sudo ln -sf /opt/ffmpeg-master-latest-linux64-gpl/bin/ffmpeg /opt/ffmpeg-master-latest-linux64-gpl/bin/ffprobe /usr/local/bin/
+          fi
+          ffmpeg -version | head -1
+
+      - name: Python packages
+        run: pip install -r requirements.txt
+
+      - name: Whisper model cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+
+      - name: Background clips
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download backgrounds --pattern "*.mp4" --dir public/bg-minecraft-video/input --skip-existing
+
+      - name: Make the reel
+        id: make
+        run: |
+          DAY=$(TZ=Asia/Kolkata date +%F)
+          echo "DAY=$DAY" >> "$GITHUB_ENV"
+          # a slot's own script (2 reels a day): fix mode, named <date>-<slot> so the two slots' folders never collide
+          if [ -n "$IN_SLOT" ] && [ "$IN_SLOT" != none ] && [ -z "$IN_SCRIPT" ] && [ -f "scripts/daily/$DAY-$IN_SLOT.txt" ]; then
+            IN_MODE=fix; IN_SCRIPT="scripts/daily/$DAY-$IN_SLOT.txt"; IN_NAME="$DAY-$IN_SLOT"
+            echo "slot $IN_SLOT: $IN_SCRIPT"
+            # the planned scripts (2026-12-13) name their cast and set in comment lines: '# cast: bunty malhotra' (left,
+            # right; Riya shares the left) and '# set: 05-startup-brick' (public/backgrounds/sets, make_sets.py draws them;
+            # the two reels of a day share one set)
+            read -r c_left c_right _ < <(sed -n 's/^# *cast: *//p' "$IN_SCRIPT" | head -1) || true
+            [ -n "$c_left" ] && [ -z "${IN_LEFT/auto/}" ] && IN_LEFT="$c_left"
+            [ -n "$c_right" ] && [ -z "${IN_RIGHT/auto/}" ] && IN_RIGHT="$c_right"
+            set_name=$(sed -n 's/^# *set: *//p' "$IN_SCRIPT" | head -1 | tr -d '[:space:]')
+            if [ -n "$set_name" ]; then
+              [ -f "public/backgrounds/sets/$set_name.png" ] || { echo "::error::set $set_name not in public/backgrounds/sets"; exit 1; }
+              SLOT_SET="compose.background.image_file=public/backgrounds/sets/$set_name.png"
+            fi
+            echo "cast $IN_LEFT/$IN_RIGHT, set ${set_name:-default}"
+          fi
+          args=("$IN_MODE" --date "$DAY")
+          if [ -n "$IN_SCRIPT" ]; then
+            name="${IN_NAME:-custom-$DAY}"
+            echo "NAME=$name" >> "$GITHUB_ENV"
+            if [[ "$IN_SCRIPT" == *.txt && -f "$IN_SCRIPT" ]]; then args+=("$IN_SCRIPT"); else args+=(--script-text "$IN_SCRIPT"); fi
+            args+=(--name "$name")
+          fi
+          [ -n "$IN_HOOK" ] && args+=(--hook "$IN_HOOK")
+          for k in left right track niche format platform; do
+            v="IN_${k^^}"; v="${!v}"
+            [ -n "$v" ] && [ "$v" != auto ] && args+=("--$k" "$v")
+          done
+          [ -n "$IN_CLIP" ] && [ "$IN_CLIP" != random ] && args+=(--clip "$IN_CLIP")
+          [ "$IN_VISUALS" = false ] && args+=(--visuals off)
+          [ "$IN_SERIES" = false ] && args+=(--no-series)
+          [ -n "$SLOT_SET" ] && args+=(--set "$SLOT_SET")
+          [ -n "$IN_SETTINGS" ] && args+=(--set "$IN_SETTINGS")
+          echo "python run.py ${args[*]}"
+          python run.py "${args[@]}"
+
+      - name: Keep the reel
+        # also when the make step failed: a reel held back by the voice check (run.py, 2026-11-27) must stay reviewable
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          # the run number tells two reels of one day apart (2026-10-31 had a manual run and the cron)
+          name: reel-${{ env.DAY }}${{ env.NAME && format('-{0}', env.NAME) || '' }}-run${{ github.run_number }}
+          # brief.json (premise, hook, dynamic, jobs) and visuals.json (which screenshots made it) let a reel be reviewed
+          path: |
+            content/${{ env.DAY }}/reel.mp4
+            content/${{ env.DAY }}/script.md
+            content/${{ env.DAY }}/script.json
+            content/${{ env.DAY }}/brief.json
+            content/${{ env.DAY }}/visuals.json
+            content/${{ env.DAY }}/description.txt
+            content/${{ env.DAY }}/threads.txt
+            content/${{ env.DAY }}/posted.json
+            content/${{ env.DAY }}/compose.json
+            content/${{ env.DAY }}/voice.json
+            content/${{ env.DAY }}/timeline.json
+            # the clean voice track (~2 MB): a reel re-rendered later needs it, its mixed audio is no substitute
+            # (2026-11-22: a re-render ripped voice + music from reel.mp4 and doubled the music)
+            content/${{ env.DAY }}/voice.wav
+            content/${{ env.DAY }}/variants/*/voice.wav
+            content/${{ env.DAY }}/variants/*/timeline.json
+            content/custom/${{ env.NAME }}/voice.wav
+            content/custom/${{ env.NAME }}/variants/*/voice.wav
+            content/custom/${{ env.NAME }}/variants/*/timeline.json
+            # the voice check (run.py, 2026-11-27): its verdict per take, the cast it measured against, and a rejected
+            # take's original voice (voice.bad.wav, or voice.swapped.wav before lines were re-voiced) next to the rebuilt one
+            content/${{ env.DAY }}/voice-check.json
+            content/${{ env.DAY }}/voice.bad.wav
+            content/${{ env.DAY }}/voice.swapped.wav
+            content/${{ env.DAY }}/variants/*/voice-check.json
+            content/${{ env.DAY }}/variants/*/voice.json
+            content/${{ env.DAY }}/variants/*/voice.bad.wav
+            content/${{ env.DAY }}/variants/*/reel.bad.mp4
+            content/custom/${{ env.NAME }}/voice-check.json
+            content/custom/${{ env.NAME }}/voice.bad.wav
+            content/custom/${{ env.NAME }}/voice.swapped.wav
+            content/custom/${{ env.NAME }}/variants/*/voice-check.json
+            content/custom/${{ env.NAME }}/variants/*/voice.json
+            content/custom/${{ env.NAME }}/variants/*/voice.bad.wav
+            content/custom/${{ env.NAME }}/variants/*/reel.bad.mp4
+            content/custom/${{ env.NAME }}/reel.mp4
+            content/custom/${{ env.NAME }}/script.md
+            content/custom/${{ env.NAME }}/script.json
+            content/custom/${{ env.NAME }}/compose.json
+            content/custom/${{ env.NAME }}/visuals.json
+            content/custom/${{ env.NAME }}/description.txt
+            content/custom/${{ env.NAME }}/threads.txt
+            content/custom/${{ env.NAME }}/brief.json
+            content/custom/${{ env.NAME }}/voice.json
+            content/custom/${{ env.NAME }}/timeline.json
+            content/${{ env.DAY }}/variants/*/reel.mp4
+            content/${{ env.DAY }}/variants/*/script.json
+            content/${{ env.DAY }}/variants/*/description.txt
+            content/custom/${{ env.NAME }}/variants/*/reel.mp4
+            content/custom/${{ env.NAME }}/variants/*/script.json
+            content/custom/${{ env.NAME }}/variants/*/description.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+      # A second run on the same day (by hand after a failed one, 2026-12-09) starts from a fresh checkout without the
+      # first run's posted.json, so the Telegram jobs, LinkedIn and Threads would go up twice. Today's earlier post
+      # records (the "Keep the post record" artifacts) are merged in first, oldest to newest, with daily-jobs.json; every
+      # publisher skips what its record already has, and Threads finishes a thread an earlier run left halfway.
+      - name: Restore today's post record
+        if: always() && env.DAY != '' && env.NAME == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tmp=$(mktemp -d)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.name | startswith(\"posted-$DAY-run\")) | select(.expired | not) | \"\(.id) \(.workflow_run.id) \(.name)\"" \
+            | sort -n | while read -r id run name; do
+              [ "$run" = "$GITHUB_RUN_ID" ] && continue
+              gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$name" -D "$tmp/$id" && echo "found $name"
+            done
+          mkdir -p "content/$DAY"
+          python - "$tmp" "content/$DAY" <<'EOF'
+          import json, shutil, sys
+          from pathlib import Path
+          tmp, day = Path(sys.argv[1]), Path(sys.argv[2])
+          merged = {}
+          for d in sorted((p for p in tmp.iterdir() if p.is_dir()), key=lambda p: int(p.name)):
+              for f in d.rglob("posted.json"):
+                  merged.update(json.loads(f.read_text(encoding="utf-8")))
+              for f in d.rglob("daily-jobs.json"):
+                  shutil.copyfile(f, day / "daily-jobs.json")
+          here = day / "posted.json"
+          if here.is_file():
+              merged.update(json.loads(here.read_text(encoding="utf-8")))
+          if merged:
+              here.write_text(json.dumps(merged, indent=2) + "\n", encoding="utf-8")
+          print("restored:", ", ".join(sorted(merged)) or "nothing (first run today)")
+          EOF
+
+      # after the artifact is kept, so a failed post never loses the reel
+      - name: Post to Instagram
+        id: instagram
+        if: success() && (github.event_name == 'schedule' || inputs.instagram_reel || inputs.instagram_story)
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_TOKEN: ${{ github.token }}   # fallback when Instagram's upload host refuses the file: a temporary release asset
+          # the cron (no inputs) posts both
+          IN_IG_REEL: ${{ github.event_name == 'schedule' || inputs.instagram_reel }}
+          IN_IG_STORY: ${{ github.event_name == 'schedule' || inputs.instagram_story }}
+        run: |
+          folder="content/$DAY"
+          [ -n "$NAME" ] && folder="content/custom/$NAME"
+          flags=()
+          [ "$IN_IG_REEL" = true ] || flags+=(--no-reel)
+          [ "$IN_IG_STORY" = true ] || flags+=(--no-story)
+          python tools/instagram-publisher/publish.py --folder "$folder" "${flags[@]}"
+
+      # the trial variant (run.py make_variants) as an Instagram trial reel: shown only to non-followers, never a story.
+      # A failure here shows in the report but doesn't fail the run (2026-11-08: first use of trial_params).
+      - name: Post trial reel
+        id: trial
+        if: always() && steps.make.outcome == 'success' && (github.event_name == 'schedule' || inputs.instagram_reel)
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          folder="content/$DAY"
+          [ -n "$NAME" ] && folder="content/custom/$NAME"
+          python tools/instagram-publisher/publish.py --folder "$folder" --trial
+
+      # each platform on its own: a failed Instagram post doesn't stop the YouTube upload or the history
+      - name: Post to YouTube
+        id: youtube
+        if: always() && steps.make.outcome == 'success' && (github.event_name == 'schedule' || inputs.youtube)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          folder="content/$DAY"
+          [ -n "$NAME" ] && folder="content/custom/$NAME"
+          python tools/youtube-publisher/publish.py --folder "$folder"
+
+      # Facebook Page, Threads, Telegram (2026-11-09): the main reel as it is. Each on its own, and a failure shows in
+      # the report without failing the run.
+      - name: Post to Facebook
+        id: facebook
+        if: always() && steps.make.outcome == 'success' && (github.event_name == 'schedule' || inputs.facebook)
+        continue-on-error: true
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          # optional: with both, the log shows whether the Page token expires
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+        run: |
+          folder="content/$DAY"
+          [ -n "$NAME" ] && folder="content/custom/$NAME"
+          python tools/facebook-publisher/publish.py --folder "$folder"
+
+      - name: Post to Telegram
+        id: telegram
+        if: always() && steps.make.outcome == 'success' && (github.event_name == 'schedule' || inputs.telegram)
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+        run: |
+          folder="content/$DAY"
+          [ -n "$NAME" ] && folder="content/custom/$NAME"
+          python tools/telegram-publisher/publish.py --folder "$folder"
+      # 5 fresh jobs a day on the channel, whatever the reel is about (2026-11-18); the reel's own jobs go first
+      - name: Post daily jobs to Telegram
+        id: telegram_jobs
+        # once a day: the pm slot posts only its reel
+        if: always() && inputs.slot != 'pm' && (github.event_name == 'schedule' || inputs.telegram)
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+        run: |
+          folder="content/$DAY"
+          [ -n "$NAME" ] && folder="content/custom/$NAME"
+          mkdir -p "$folder"  # the jobs go out even on a day the reel failed (2026-12-05)
+          python tools/telegram-publisher/daily_jobs.py --folder "$folder"
+      # Threads: the day's jobs as a text post, like LinkedIn (user, 2026-12-05), so it comes after the daily jobs step
+      # and runs even when the reel failed. post_as = "reel" in its config.toml brings the reel back (needs the reel).
+      - name: Post to Threads
+        id: threads
+        if: always() && (github.event_name == 'schedule' || inputs.threads)
+        continue-on-error: true
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          GH_TOKEN: ${{ github.token }}   # reel mode only: the reel sits a few minutes on the release "reel-uploads"
+        run: |
+          folder="content/$DAY"
+          [ -n "$NAME" ] && folder="content/custom/$NAME"
+          python tools/threads-publisher/publish.py --folder "$folder"
+      # LinkedIn Page: only the day's 5 jobs as a text post (user, 2026-12-05), from the daily jobs step, even when the
+      # reel failed. No webhook secret: the step says so and the report shows it skipped.
+      - name: Post to LinkedIn
+        id: linkedin
+        if: always() && (github.event_name == 'schedule' || inputs.linkedin)
+        continue-on-error: true
+        env:
+          MAKE_LINKEDIN_POST_WEBHOOK: ${{ secrets.MAKE_LINKEDIN_POST_WEBHOOK }}
+          MAKE_LINKEDIN_API_KEY: ${{ secrets.MAKE_LINKEDIN_API_KEY }}
+        run: |
+          folder="content/$DAY"
+          [ -n "$NAME" ] && folder="content/custom/$NAME"
+          python tools/linkedin-publisher/publish.py --folder "$folder"
+
+      # what went up where, for a later Post reel run of this reel (so it never posts the same thing twice)
+      - name: Keep the post record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: posted-${{ env.DAY }}-run${{ github.run_number }}
+          path: |
+            content/${{ env.DAY }}/posted.json
+            content/custom/${{ env.NAME }}/posted.json
+            content/${{ env.DAY }}/daily-jobs.json
+            content/custom/${{ env.NAME }}/daily-jobs.json
+          if-no-files-found: ignore
+
+      - name: Save history
+        if: always() && steps.make.outcome == 'success' && env.IN_SAVE_HISTORY == 'true'
+        run: |
+          git config user.name "reel-bot"
+          git config user.email "reel-bot@users.noreply.github.com"
+          git add content/history.json
+          # the background stretch this reel used, so the next reels pick other parts of the clips
+          [ -f content/background-history.json ] && git add content/background-history.json
+          git diff --cached --quiet || (git commit -m "history: reel for ${DAY}" && git push)
+
+      # last, and always: what got made and posted, plus the last 60 days of Instagram and YouTube stats
+      - name: Email report
+        if: always()
+        continue-on-error: true   # a mail problem never marks the reel's run as failed
+        env:
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          REPORT_TO: ${{ secrets.REPORT_TO }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          # optional: with both, the report shows when the Instagram token expires (debug_token needs an app token)
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          # Facebook Page / Threads / Telegram numbers (each part is left out with a note when its token is missing)
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          MAKE_LINKEDIN_STATS_WEBHOOK: ${{ secrets.MAKE_LINKEDIN_STATS_WEBHOOK }}
+          MAKE_LINKEDIN_API_KEY: ${{ secrets.MAKE_LINKEDIN_API_KEY }}
+          OUT_MAKE: ${{ steps.make.outcome }}
+          OUT_INSTAGRAM: ${{ steps.instagram.outcome }}
+          OUT_YOUTUBE: ${{ steps.youtube.outcome }}
+          OUT_TRIAL: ${{ steps.trial.outcome }}
+          OUT_FACEBOOK: ${{ steps.facebook.outcome }}
+          OUT_THREADS: ${{ steps.threads.outcome }}
+          OUT_TELEGRAM: ${{ steps.telegram.outcome }}
+          OUT_TELEGRAM_JOBS: ${{ steps.telegram_jobs.outcome }}
+          OUT_LINKEDIN: ${{ steps.linkedin.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          DAY="${DAY:-$(TZ=Asia/Kolkata date +%F)}"
+          folder="content/$DAY"
+          [ -n "$NAME" ] && folder="content/custom/$NAME"
+          python tools/report/report.py --folder "$folder" --save-stats
+
+      # this run's numbers, so the next report can show the growth in the last 24 h and 7 days
+      - name: Save stats
+        if: always()
+        continue-on-error: true
+        run: |
+          [ -f content/stats-history.json ] || exit 0
+          git config user.name "reel-bot"
+          git config user.email "reel-bot@users.noreply.github.com"
+          git add content/stats-history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "stats: report for ${DAY:-$(TZ=Asia/Kolkata date +%F)}"
+          # --autostash: on a failed reel "Save history" is skipped and content/history.json stays changed, which made a
+          # plain pull refuse ("You have unstaged changes", 2026-11-06), so the stats were lost
+          git pull --rebase --autostash -q && git push

@@ -1,0 +1,28 @@
+# Roast #15 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" promo episode (git
+# history): no CTA, no job slot (user, 2026-12-06: value only for now). Arjun + Bunty: every Bunty line high-energy.
+title: Interview Roast #15 | Internship se full-time offer
+cast: arjun, bunty
+jobs: india-freshers, 0
+funnel: top
+hook: INTERNSHIP SE OFFER KAISE?
+trial_hook: How do you turn an internship into a full-time offer?
+trial_card: INTERNSHIP = INTERVIEW
+threads: Internship ko full-time offer banane ke liye tum kya karoge?
+Arjun (strict): Internship ko full-time offer kaise banate hain? Bunty, tumhara plan?
+Bunty (excited, loud, high): Sir! Chupchaap kaam, certificate lo, bas!
+Arjun (deadpan): [sfx: scratch] Chupchaap kaam ka pata kisko chalega? Tumhe bhi nahi.
+Bunty (panicking, high): Toh roz manager ke paas jaake baithun?
+Arjun (dry): Roz nahi. Hafte mein ek baar, teen line.
+Bunty (nervous, quick, high): Kya kiya, kahan atka, aage kya?
+Arjun (interested): Haan. Aur ek chhota kaam, poora apne naam ka.
+Bunty (excited, fast, high): Aur offer woh khud de denge!
+Arjun (dry): [sfx: rimshot] Khud toh woh chai bhi nahi dete.
+Arjun (calm): Toh jawab: har hafte teen line ka update, ek kaam apne naam ka, aur last do hafte mein seedha poocho.
+
+--- description
+How to convert internship into full time job | PPO tips for interns | Interview comedy
+Internship asal mein do mahine ka interview hai:
+Har hafte manager ko teen line (kya kiya, kahan atka, aage kya), ek kaam poora apne naam ka, aur last do hafte mein seedha poocho: full-time ka chance hai?
+Template: "Is hafte: ___ kiya. Yahan atka: ___. Agle hafte: ___."
+
+#internship #ppo #fresherjobs #interviewcomedy #careeradvice

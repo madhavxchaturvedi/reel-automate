@@ -1,0 +1,34 @@
+# secrets
+.env
+.env.*
+.DS_Store
+**/.DS_Store
+
+# large videos: raw recordings and processed backgrounds live outside git (processed ones go to a GitHub Release)
+public/bg-minecraft-video/raw/
+public/bg-minecraft-video/input/*.mp4
+*.part.mp4
+*.part.wav
+
+# generated reels and their files (history.json stays: it keeps reels from repeating)
+content/*
+!content/history.json
+# stats snapshots of every Daily reel report, so the next report can show growth in the last 24 h / 7 days
+!content/stats-history.json
+!content/posted-spoofs.json
+# background stretches already used, so the composer rotates through the clips
+!content/background-history.json
+
+# caches and local-only output
+public/visual-cache/
+tools/voice-generator/audition-audio/
+out/
+.run-settings.toml
+__pycache__/
+*.pyc
+
+# instagram-dm: comments already answered (kept between runs by actions/cache)
+.instagram-dm-state.json
+
+# wrangler local cache (account id + name): never commit, the repo is public
+.wrangler/

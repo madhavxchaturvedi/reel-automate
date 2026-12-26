@@ -1,0 +1,65 @@
+# Fix mode (2026-12-12): "Bunty ki galti, Isha ka fix". Bunty says the line that backfires, HR reacts with a red stamp,
+# Isha says "Ruko! Phir se", the scene rewinds, she says it right, a green stamp, and the line to copy stays on screen.
+# Plan and reasons: the retention review of 12 Dec (content-creation project, new-format/plan.md).
+#   python run.py fix scripts/fix/salary.txt --left bunty --right malhotra
+#
+# Script cues on top of custom mode's (see modes/custom.toml):
+#   [stamp: KAM SALARY]   red stamp + buzzer at the line's last word
+#   [ok: SELECTED]        green stamp + ding at the line's last word
+#   [rewind]              "<< PHIR SE" spin + tape rewind right after the line
+#   [card: ...]           the line to copy, in a white box at the top, from this line to the end
+# Three characters are fine (candidate, coach, HR): one is on screen at a time; --left and --right name the first two,
+# the third shares the left side. The voice is made in parts of two speakers (Gemini TTS takes two voices).
+# A '--- description' part at the end of the script is the caption on every platform.
+
+[run]
+script_file = ""
+left = ""
+right = ""
+hook_card = ""
+visuals = false
+clip = ""
+name = ""
+track = ""
+niche = ""
+format = ""
+platform = ""
+# no trial or "subscribe" cut: the format has no spoken call to action
+variants = false
+
+# the set, full screen (back from the split on 2026-12-13, his call: "the bg you used yesterday ... we can replace
+# minecraft parkour from it"). The planned daily scripts (scripts/daily) each name their own set from
+# public/backgrounds/sets (make_sets.py, 55 sets; both reels of a day share one). split_top > 0 puts gameplay below again.
+[compose.background]
+image_file = "../public/backgrounds/interview-room.png"
+split_top = 0
+brightness = 0.0
+saturation = 1.0
+
+# one speaker on screen at a time, so the figure can be big and near the middle
+[compose.characters]
+height = 900
+inner_edge = 0.62
+bleed = 0.3
+
+[compose.overlay]
+stamp_y = 700
+stamp_size = 130
+copy_size = 82
+
+# captions just above the characters' heads, a little bigger
+[captions.captions]
+margin_bottom = 930
+size = 92
+
+# slower, with room to breathe: 20-28 s reels for a low-to-mid literacy audience
+[voice.voice]
+target_wps = 2.8
+min_speed = 0.95
+max_speed = 1.1
+max_gap = 0.3
+# Riya (Leda) and Malhotra (Sulafat) swapped voices when asked for in one request (about-yourself, 2026-12-12):
+# every line goes as its own single-voice request, so no voice can be swapped (the voice check trusts these).
+# Riya (Leda) and Verma (Charon) swapped in one request in both takes of 2026-12-24 pm (Riya ~110 Hz, Verma ~200 Hz):
+# Riya now goes alone, and Verma joins Bunty's request instead (same number of Gemini calls for the usual scripts).
+apart = [["riya", "malhotra"], ["bunty", "malhotra"], ["bunty", "riya"], ["riya", "verma"]]

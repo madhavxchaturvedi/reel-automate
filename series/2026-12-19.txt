@@ -1,0 +1,27 @@
+# Roast #17 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" lecture episode (git
+# history), now about the research itself (10 Dec already roasts "why join us"). Verma + Bunty: every Bunty line high-energy.
+title: Interview Roast #17 | Company research before the interview
+cast: verma, bunty
+jobs: india-freshers, 0
+funnel: top
+hook: INTERVIEW SE PEHLE KYA PADHEIN?
+trial_hook: What should you check about a company before the interview?
+trial_card: 10 MINUTE RESEARCH
+threads: Interview se pehle company ke baare mein tum kya dekhte ho?
+Verma (strict): Interview se pehle company ka kya padhna chahiye? Bunty, hum karte kya hain?
+Bunty (excited, loud, high): Sir! Big brand hai! Building bhi badi hai!
+Verma (deadpan): [sfx: scratch] Building hum bechte nahi.
+Bunty (panicking, high): Sir, ek minute phone dekh loon?
+Verma (dry): Das minute ka kaam tha. Ghar pe. Chalo, dekh lo.
+Bunty (excited, fast, high): Chhote dukaandaron ke liye billing app! Mera project bhi canteen ki billing pe tha!
+Verma (interested): ...Ab jawab mein jaan hai.
+Bunty (excited, loud, high): Aur big brand bhi bol doon?
+Verma (dry): [sfx: rimshot] Brand ko pata hai woh bada hai.
+Verma (calm): Toh padho: kya bechte hain, kisko, aur haal ki ek khabar. Phir apna project usse jodo.
+
+--- description
+Company research before interview | Why this company answer for freshers | Interview comedy
+"Big brand hai" akela kamzor jawab hai. Das minute ki research: company kya bechti hai, kisko bechti hai, aur haal ki ek khabar (website, blog, news).
+Phir apni kahani jodo: "Aapka product chhote dukaandaron ke liye hai, mera project bhi billing pe tha."
+
+#companyresearch #hrinterview #fresherjobs #interviewcomedy #interviewtips

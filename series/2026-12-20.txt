@@ -1,0 +1,27 @@
+# Roast #18 on the question loop (model: 2026-12-07). Rewritten 6 Dec from the "Interview prep" lecture episode (git
+# history): no CTA, no fixed length.
+title: Interview Roast #18 | Interview ke baad thank you mail
+cast: arjun, riya
+jobs: india-freshers, 0
+funnel: top
+hook: INTERVIEW KE BAAD MAIL?
+trial_hook: Should you email after the interview? And what should it say?
+trial_card: 3 LINE, SAME DIN
+threads: Interview ke baad tum thank you mail bhejte ho? Kya likhte ho?
+Arjun (strict): Interview ke baad mail bhejna chahiye? Aur likhna kya hai? Riya, padho.
+Riya (sweet, fast): Respected sir, wonderful experience tha, main hardworking hoon, please select me...
+Arjun (deadpan): [sfx: scratch] Ye mail hai ya bhajan?
+Riya (shocked): Sir, emotional touch!
+Arjun (dry): Ek mauka. Teen line. Interview ki ek baat jo yaad rahi.
+Riya (bright, quick): Data analyst interview ke liye thank you. Aapke payments project mein interest aaya. Is role ka intezaar hai.
+Arjun (slow): ...Teen line. Aur maine padh bhi li.
+Riya (cheeky): Aur please select me?
+Arjun (dry): [sfx: rimshot] Woh spam folder ki favourite line hai.
+Arjun (calm): Toh haan, same din. Dhanyavaad role ke naam ke saath, interview ki ek baat, aur role ka intezaar.
+
+--- description
+Thank you email after interview for freshers | Follow up email after interview | Interview comedy
+Same din, teen line: dhanyavaad + role ka naam, interview ki ek baat jo yaad rahi, aur "Is role mein kaam karne ka intezaar hai."
+Na resume dobara, na "please select me".
+
+#thankyouemail #followupemail #fresherjobs #interviewcomedy #interviewtips

@@ -1,0 +1,21 @@
+# approved: true
+# category: house
+# situation: house-chor-maggi
+# left: sur_saab
+# right: aura_anna
+# set: 09-bedroom-night
+hook: 2 BAJE NOODLES CHORI
+Sur Saab: Do baje, sab soye hain.
+Aura Anna: Bhava, khushboo ne jaga diya! Ek chammach!
+Sur Saab: Yeh noodles nahi, meri tanhai hai!
+Aura Anna: Tanhai mein extra masala? Lay bhari!
+Sur Saab: Theek hai, sirf ek chammach.
+Aura Anna: Haan bhai, chhota sa bite...
+Sur Saab (shocked): Oye! Yeh chammach nahi, karchhi hai! [stamp: KHEL KHATAM]
+Bhau (calm): Bartan kaun dhoyega, woh bolo. [card: ROOMMATE TAX]
+Sur Saab: Khaaya usne... aur dhoyenge hum.
+
+--- description
+Raat ke do baje wala roommate tax | Hinglish comedy
+"Sirf ek chammach" bolne wale dost ko tag karo.
+#housecomedy #hostellife #hinglishcomedy #desicomedy #vibekhor

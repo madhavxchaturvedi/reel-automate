@@ -1,0 +1,19 @@
+# approved: true
+# left: qazi
+# right: scoutr
+# third: yung_dsa (detected automatically from dialogue, shares left side)
+# set: 10-living-room
+hook: BADA GHAR FINALE RIGGED THA?!
+Qazi (shocked): Arre bhai, main second kaise aaya yaar?! Poora season maine akela uthaya tha!
+ScoutR (shocked): Bro seriously? TRP Kingg main tha, poora clutch maine kiya aur finale pe scene hi kaat diya?!
+Yung DSA (smug): Aye bantai, rona band kar! Trophy haath mein hai, full system hang kar diya apan ne!
+Qazi (shocked): Tu winner?! Tune poore season ek task tak nahi jeeta bhai!
+ScoutR: Poora internet bol raha hai show fixed hai, log comment mein rigged likh rahe hain! [stamp: RIGGED]
+Yung DSA (smug): Hawa aane de bro! Public pyaar karti hai... chalo dekhte hain asli winner kaun hai, comment karo!
+
+--- description
+Bada Ghar Finale Rigged?! Qazi 2nd, Scout TRP Kingg, aur Yung DSA trophy le gaya!
+Task koi aur jeeta, trophy koi aur — relatable laga toh us dost ko bhejo!
+Asli winner kaun hai: Qazi, Scout ya Yung DSA? Comment karo!
+
+#scout #qazi #biggboss #yungdsa #spoof

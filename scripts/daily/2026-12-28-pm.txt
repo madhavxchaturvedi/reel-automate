@@ -1,0 +1,26 @@
+# Bunty part 34, 2026-12-28 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty malhotra
+# set: 15-library
+# myth: Ek achha resume banao, har job pe wahi bhejo.
+# value: Job post ke shabd hi resume mein likho. JD mein "MS Excel", tumne "spreadsheets" likha, toh search mein match nahi hota.
+hook: BUNTY PART 34: EK RESUME, SAU JOBS?
+Bunty (proud): Ek hi resume sau jagah bheja. Sab mein "spreadsheets aata hai" likha hai.
+Malhotra (HR, searching, dry): Maine "MS Excel" search kiya. Tum aaye hi nahi. [stamp: MATCH NAHI]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (clear): Job post mein "MS Excel" likha hai, toh resume mein bhi wahi shabd. HR wahi shabd search karti hai. [card: Job post ke shabd hi resume mein likho (jo sach ho)]
+Malhotra (HR, pleased): Ye mil gayi. [ok: MATCH]
+Bunty (whisper): Main toh synonyms se smart dikh raha tha.
+
+--- description
+Har job ke liye resume kaise badle? Resume keywords | Resume tips for freshers | Bunty part 34
+HR aur software resume mein wahi shabd dhoondhte hain jo job post mein likhe hain.
+Kya karo (har application pe 5 minute):
+1. Job post se 3-4 skill wale shabd chuno (jaise "MS Excel", "SQL", "customer handling").
+2. Jo sach mein aata hai, wahi shabd resume mein usi tarah likho.
+3. Jo nahi aata, woh mat likho. Interview mein wahi poocha jaayega.
+
+Save karo, agli application pe kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#resumekeywords #resumetips #fresherjobs #jobsearch #atsresume

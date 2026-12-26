@@ -1,0 +1,21 @@
+# Bunty part 60, 2027-01-10 evening reel (planned 2026-12-13).
+# cast: bunty arjun
+# set: 12-college-class
+hook: BUNTY PART 60: PROJECT SAMJHAO
+Arjun (curious): Project samjhao. Login kaise banaya?
+Bunty (sweating): Sir... wo... YouTube wale bhaiya ne kiya tha...
+Arjun (deadpan): Toh unko hire kar lete hain. [stamp: COPY]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (honest, clear): Sir, video se seekha. Par login maine khud badla, OTP daala. Dikhati hoon kaise. [card: Kahan se seekha + khud kya badla]
+Arjun (nodding): Seekha bhi, badla bhi. Achha. [ok: SELECTED]
+Bunty (whisper, hopeful): Sir, main bhaiya ka number de doon?
+
+--- description
+Copy kiya project pakda gaya | Project interview questions | Bunty part 60
+Copy kiya project interview mein ek sawaal mein pakda jaata hai.
+Seekhna galat nahi. Par khud kuch badlo, aur woh samjhana aana chahiye.
+
+Save karo, interview se pehle kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#collegeprojects #techinterview #fresherjobs #interviewtips #placement

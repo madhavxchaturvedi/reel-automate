@@ -1,0 +1,24 @@
+# Bunty part 26, 2026-12-24 evening reel (rewritten 2026-12-20 for sharper value; rules in scripts/daily/WRITING.md).
+# rewrite: v2
+# cast: bunty verma
+# set: 11-kitchen-morning
+# myth: Marksheet kho gayi toh duplicate ke liye mahina lagega.
+# value: DigiLocker mein board/university ki marksheet official copy hoti hai, original jitni maani jaati hai.
+hook: BUNTY PART 26: MARKSHEET KHO GAYI?
+Verma (papa, worried): Kal joining hai, aur tumhari baarahvi ki marksheet nahi mil rahi!
+Bunty (panicking): Papa, duplicate mein toh mahina lagega! [stamp: JOINING ATKI]
+Riya (calm, firm): Ruko! Phir se. [rewind]
+Riya (calm): DigiLocker kholo. CBSE aur kai boards ki marksheet wahan milti hai, aur wo original jitni hi maani jaati hai. [card: Marksheet nahi mil rahi? DigiLocker app kholo.]
+Verma (papa, relieved): Phone mein hi mil gayi! [ok: JOINING PAKKI]
+Bunty (whisper): Papa, dasvi wali mat kholna.
+
+--- description
+Marksheet kho gayi? DigiLocker se download karo | Joining documents | Bunty part 26
+DigiLocker sarkari app hai. Aadhaar se login karo, "Issued Documents" mein apna board ya university chuno.
+CBSE aur kai state boards aur universities ki marksheet wahan seedha milti hai. DigiLocker ke documents original jitne maane jaate hain.
+Joining se pehle ek baar check kar lo tumhare documents wahan hain ya nahi. Kuch companies phir bhi original dekhna chahengi, toh duplicate ka form bhi bhar do.
+
+Save karo, joining se pehle kaam aayega.
+"JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#digilocker #marksheet #joining #documents #fresherjobs

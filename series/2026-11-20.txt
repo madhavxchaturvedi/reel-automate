@@ -1,0 +1,46 @@
+# "Interview prep" (standalone episodes, written 2026-11-10 with the ig-reel skill): one interview step per reel, a
+# searchable title, no "Din N" and no story to follow. Why: the general interview reels held best (Tell me about yourself
+# 3.1k views, Jab answer na aaye 2.0k, Apply early 2.4k) while Din 1 / Din 2 got 271 / 505.
+# Opening: a Hinglish scene that names the topic (the user: the reel that held best scored 79 on hookscore, a 93 did
+# worse). The English stake line is the trial_hook, so a trial reel tests the other kind of opening.
+# Ep 6/30 - value episode (no promotion). Length test: long (short ~25-30 s, long ~35 s; alternating, to compare in the reports).
+# Opening test (2026-11-12, 13-20 Nov, 2 reels per kind): GOOD, BETTER, BEST. Listing every feature is the mistake, one
+# feature well is better, three lines is best; the format is held back a line.
+title: Interview prep | Explain your project in 3 lines
+cast: arjun, bunty
+jobs: india-freshers, 0
+funnel: middle
+hook: FEATURES NAHI. BEST: 3 LINE.
+trial_hook: Don't list every feature of your project. Interviewers remember three lines.
+trial_card: PROJECT = 3 LINES
+threads: Apna final year project ek line mein batao.
+yt_last: Subscribe karo, aise aur tips ke liye.
+Bunty: Project ke saare features gina diye. Interviewer ne rok diya.
+Arjun: Login, dashboard, chatbot, sab? Ek feature achhe se, wo better. Par best hai teen line.
+Bunty: Teen line?
+Arjun: Problem, tumhara hissa, result.
+Bunty: Problem?
+Arjun: Hostel complaints register mein likhte the, aur hafton kuch nahi hota tha.
+Bunty: Mera hissa?
+Arjun: Sirf jo tumne kiya. Maine backend aur database banaya. Team ka kaam apna mat bolo.
+Bunty: Result?
+Arjun: Ek number, agar sach hai. Kitne students ne use kiya, kitna time bacha.
+Bunty: Aur chatbot?
+Arjun: Wo tab, jab wo poochein. Agla sawaal tumhari teen line se hi aayega.
+Bunty: Matlab main decide kar raha hoon wo kya poochenge.
+Arjun: Exactly. Features nahi, teen line. Kal gap year ka sawaal.
+Arjun: Follow karke JOBS comment karo, channel ka link DM mein bhejta hoon.
+
+--- description
+How to explain your project in interview | Final year project interview questions | Interview tips for freshers
+Interview prep 🛠️
+Saare features ginana: galti. Ek feature achhe se: better. Best: 3 line.
+1. Problem: kis ki dikkat solve ki
+2. Tumhara hissa: sirf jo tumne kiya
+3. Result: ek number, agar sach hai
+Baaki features tab, jab wo poochein. Agla sawaal tumhari 3 line se hi aata hai.
+
+Kal: gap year kaise explain karein.
+Follow karke "JOBS" comment karo, roz ki fresher jobs wale channel ka link DM mein bhej denge.
+
+#interviewtips #projectinterview #fresherjobs #placementpreparation #technicalinterview
