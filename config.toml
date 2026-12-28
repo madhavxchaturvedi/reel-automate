@@ -47,10 +47,10 @@ models = ["gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts", "gemini-3.1-fl
 # Finished voice at this many words per second (speed-up chosen per take, within min/max).
 # 2026-12-01: was 3.4 at 1.15-1.6x on top of Gemini's own fast read: rushed and flat. ~2.9 is natural lively Hinglish.
 # 2026-12-06: 2.9 + a 0.3-0.5 s pause after every line felt slow (user). 3.3 (~1.1x) + pauses cut to 0.12 s.
-target_wps = 3.3
+target_wps = 0
 min_speed = 1.0
-max_speed = 1.15
-max_gap = 0.12
+max_speed = 1.0
+max_gap = 0.30
 loudness_lufs = -14
 
 # ---- captions
@@ -74,7 +74,7 @@ max_visuals = 6
 
 # ---- the finished reel
 [compose.video]
-tail = 0.3
+tail = 0.35
 
 [compose.background]
 image_file = "public/backgrounds/sets/10-living-room.png"
@@ -92,7 +92,11 @@ scroll = 90
 
 [compose.overlay]
 enabled = true
-parody_label = "Unofficial parody"
+parody_label = "vibekhorr"
+logo_file = "public/logo.png"
+logo_opacity = 0.5
+logo_width = 84
+logo_y = 40
 
 [compose.audio]
 music_gain_db = -13

@@ -96,6 +96,19 @@ class Api:
 
 
 def caption_for(folder: Path, cfg: dict) -> str:
+    tools_dir = str(Path(__file__).resolve().parents[1])
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    import vibekhor_captions as vc
+
+    pc = vc.for_folder(folder)
+    if pc.get("ig_caption"):
+        text = pc["ig_caption"].strip()
+        tags = re.findall(r"#\w+", text)
+        if len(tags) > cfg["hashtags_max"]:
+            raise ValueError(f"ig_caption has {len(tags)} hashtags (max {cfg['hashtags_max']})")
+        return text[: cfg["caption_max"]].rstrip()
+
     desc, script = folder / "description.txt", folder / "script.json"
     if desc.is_file():
         text = desc.read_text(encoding="utf-8").strip()

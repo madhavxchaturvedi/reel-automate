@@ -139,9 +139,10 @@ def run_checks(folder: Path) -> list[tuple[str, bool, str]]:
     ok_audio = (-15.0 <= lufs <= -13.5) and (tp <= -1.5)
     results.append(("Audio", ok_audio, f"LUFS={lufs:.1f} (target -14.0, range -15.0..-13.5), TP={tp:.1f} dBTP (max -1.5)"))
 
-    # 9. Small "Unofficial parody" label
-    has_label = "unofficial parody" in ov_txt.lower()
-    results.append(("Parody label", has_label, "present in overlay.ass" if has_label else "missing 'Unofficial parody'"))
+    # 9. Small watermark/brand label (configured parody_label, e.g. "vibekhorr")
+    expected_label = (cfg.get("compose", {}).get("overlay", {}).get("parody_label") or "vibekhorr").lower()
+    has_label = expected_label in ov_txt.lower()
+    results.append(("Brand label", has_label, f"present ({expected_label}) in overlay.ass" if has_label else f"missing {expected_label!r}"))
 
     return results
 

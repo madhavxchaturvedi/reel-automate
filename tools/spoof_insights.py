@@ -10,14 +10,17 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
+import smtplib
 import statistics as st
 import sys
 import tomllib
 import urllib.parse
 from datetime import datetime, timezone
+from email.message import EmailMessage
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -156,9 +159,110 @@ def _median(vals: list[float | int | None]) -> float | None:
     return st.median(clean) if clean else None
 
 
+def _build_email(posts: list[dict], ig_rows: list[dict], yt_rows: list[dict], cats: list[str], yt_note: str) -> tuple[str, str, str]:
+    latest = posts[-1]
+    subject = f"Vibekhor Daily Report: {latest['slug']} ({latest['category']})"
+    lines = [subject, ""]
+    if latest.get("ig_permalink"):
+        lines.append(f"Instagram: {latest['ig_permalink']}")
+    if latest.get("youtube_url"):
+        lines.append(f"YouTube:   {latest['youtube_url']}")
+    lines += ["", "=== INSTAGRAM REELS ==="]
+    for p, ig in zip(posts, ig_rows):
+        lines.append(f"{p['slug']} [{p['category']}]: views={_fmt(ig.get('views'))}, likes={_fmt(ig.get('likes'))}, "
+                     f"comm={_fmt(ig.get('comments'))}, sh/1k={_fmt(ig.get('shares_1k'))}, "
+                     f"sv/1k={_fmt(ig.get('saves_1k'))}, skip={_fmt(ig.get('skip_rate'), '%')}")
+    lines += ["", "=== YOUTUBE SHORTS ==="]
+    if yt_note:
+        lines.append(f"(Analytics note: {yt_note[:140]})")
+    for p, yt in zip(posts, yt_rows):
+        lines.append(f"{p['slug']} [{p['category']}]: views={_fmt(yt.get('views'))}, engaged={_fmt(yt.get('engaged'))}, "
+                     f"avg%={_fmt(yt.get('avg_pct'), '%')}, likes={_fmt(yt.get('likes'))}, comm={_fmt(yt.get('comments'))}")
+    lines += ["", "=== CATEGORY MEDIANS ==="]
+    for plat, rows, fields in (
+        ("Instagram", ig_rows, ("views", "likes", "comments", "shares_1k", "saves_1k")),
+        ("YouTube", yt_rows, ("views", "engaged", "avg_pct", "likes", "comments")),
+    ):
+        lines.append(plat)
+        for c in cats:
+            sub = [r for r in rows if r["cat"] == c]
+            lines.append(f"  {c} (n={len(sub)}): " + ", ".join(f"{f}={_fmt(_median([r.get(f) for r in sub]))}" for f in fields))
+
+    def td(v: str) -> str:
+        return f"<td style='padding:6px 10px;border-bottom:1px solid #eee'>{html.escape(v)}</td>"
+
+    def th(v: str) -> str:
+        return f"<th style='padding:6px 10px;text-align:left;border-bottom:2px solid #ccc;background:#f7f7f7'>{html.escape(v)}</th>"
+
+    ig_trs = "".join(
+        "<tr>" + "".join(td(x) for x in (
+            p["slug"], p["category"], _fmt(ig.get("views")), _fmt(ig.get("likes")), _fmt(ig.get("comments")),
+            _fmt(ig.get("shares_1k")), _fmt(ig.get("saves_1k")), _fmt(ig.get("skip_rate"), "%")
+        )) + "</tr>"
+        for p, ig in zip(posts, ig_rows)
+    )
+    yt_trs = "".join(
+        "<tr>" + "".join(td(x) for x in (
+            p["slug"], p["category"], _fmt(yt.get("views")), _fmt(yt.get("engaged")),
+            _fmt(yt.get("avg_pct"), "%"), _fmt(yt.get("likes")), _fmt(yt.get("comments"))
+        )) + "</tr>"
+        for p, yt in zip(posts, yt_rows)
+    )
+    med_html = ""
+    for plat, rows, fields in (
+        ("Instagram", ig_rows, ("views", "likes", "comments", "shares_1k", "saves_1k")),
+        ("YouTube", yt_rows, ("views", "engaged", "avg_pct", "likes", "comments")),
+    ):
+        med_html += f"<h4 style='margin:10px 0 4px'>{plat}</h4><ul style='margin:0 0 8px 18px'>"
+        for c in cats:
+            sub = [r for r in rows if r["cat"] == c]
+            s = ", ".join(f"{f}={_fmt(_median([r.get(f) for r in sub]))}" for f in fields)
+            med_html += f"<li><b>{html.escape(c)}</b> (n={len(sub)}): {html.escape(s)}</li>"
+        med_html += "</ul>"
+
+    links_html = ""
+    if latest.get("ig_permalink"):
+        links_html += f"<p>Instagram: <a href='{html.escape(latest['ig_permalink'])}'>{html.escape(latest['ig_permalink'])}</a></p>"
+    if latest.get("youtube_url"):
+        links_html += f"<p>YouTube: <a href='{html.escape(latest['youtube_url'])}'>{html.escape(latest['youtube_url'])}</a></p>"
+
+    html_body = (
+        f"<html><body style='font-family:Arial,sans-serif;color:#222;max-width:780px'>"
+        f"<h2>{html.escape(subject)}</h2>{links_html}"
+        f"<h3>Instagram Reels</h3><table style='border-collapse:collapse;width:100%'>"
+        f"<tr>{''.join(th(h) for h in ('Reel', 'Category', 'Views', 'Likes', 'Comm', 'Shares/1k', 'Saves/1k', 'Skip %'))}</tr>{ig_trs}</table>"
+        f"<h3>YouTube Shorts</h3><table style='border-collapse:collapse;width:100%'>"
+        f"<tr>{''.join(th(h) for h in ('Short', 'Category', 'Views', 'Engaged', 'Avg %', 'Likes', 'Comm'))}</tr>{yt_trs}</table>"
+        f"<h3>Category Medians</h3>{med_html}</body></html>"
+    )
+    return subject, "\n".join(lines), html_body
+
+
+def _send_email(cfg: dict, subject: str, text_body: str, html_body: str) -> None:
+    rep = cfg["report"]
+    user = os.environ.get(rep["smtp_user_env"], "").strip()
+    password = os.environ.get(rep["smtp_password_env"], "").strip()
+    to_addr = os.environ.get(rep["to_env"], "").strip() or user
+    if not user or not password:
+        print(f"Email skipped: set {rep['smtp_user_env']} and {rep['smtp_password_env']} to send the daily report.")
+        return
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = user
+    msg["To"] = to_addr
+    msg.set_content(text_body)
+    msg.add_alternative(html_body, subtype="html")
+    with smtplib.SMTP_SSL(rep["smtp_host"], rep["smtp_port"], timeout=60) as s:
+        s.login(user, password)
+        s.send_message(msg)
+    print(f"Sent daily report email to {to_addr}")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--include-archived", action="store_true", help="Include archived reels such as 001-bada-ghar-finale")
+    p.add_argument("--email", action="store_true", help="Send the report via Gmail SMTP (SMTP_USER + SMTP_PASSWORD)")
+    p.add_argument("--preview-html", type=Path, help="Write the HTML email preview to a file without sending")
     args = p.parse_args()
 
     cfg = tomllib.loads(REPORT_CFG.read_text(encoding="utf-8"))
@@ -211,6 +315,14 @@ def main() -> None:
             sub = [r for r in rows if r["cat"] == c]
             summary = ", ".join(f"{f}={_fmt(_median([r.get(f) for r in sub]))}" for f in fields)
             print(f"  {c:8} (n={len(sub)}): {summary}")
+
+    if args.email or args.preview_html:
+        subject, text_body, html_body = _build_email(posts, ig_rows, yt_rows, cats, yt_note)
+        if args.preview_html:
+            args.preview_html.write_text(html_body, encoding="utf-8")
+            print(f"Wrote HTML preview to {args.preview_html}")
+        if args.email:
+            _send_email(cfg, subject, text_body, html_body)
 
 
 if __name__ == "__main__":

@@ -209,6 +209,29 @@ def upload_name(title: str) -> str:
 
 
 def metadata(folder: Path, v: dict, desc_folder: Path | None = None, suggest: bool = False) -> dict:
+    tools_dir = str(Path(__file__).resolve().parents[1])
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    import vibekhor_captions as vc
+
+    pc = vc.for_folder(folder)
+    if pc.get("yt_title") or pc.get("yt_description"):
+        yt_title = clean(pc.get("yt_title", "")).strip()
+        yt_desc = clean(pc.get("yt_description", "")).strip()
+        if len(yt_title) > v["title_max"]:
+            raise ValueError(f"yt_title is {len(yt_title)} chars (max {v['title_max']})")
+        yt_tags = re.findall(r"#\w+", yt_desc)
+        if yt_desc and len(yt_tags) != 3:
+            raise ValueError(f"yt_description has {len(yt_tags)} hashtags (expected 3)")
+        tags = [t.lstrip("#").lower() for t in yt_tags]
+        return {
+            "snippet": {"title": yt_title, "description": yt_desc[: v["description_max"]],
+                        "tags": tags[:30], "categoryId": v["category_id"],
+                        "defaultLanguage": v["language"], "defaultAudioLanguage": v["language"]},
+            "status": {"privacyStatus": v["privacy"], "selfDeclaredMadeForKids": v["made_for_kids"],
+                       "containsSyntheticMedia": v["synthetic_media"]},
+        }
+
     script = json.loads((folder / "script.json").read_text(encoding="utf-8")) if (folder / "script.json").is_file() else {}
     desc_file = (desc_folder or folder) / "description.txt"
     description = desc_file.read_text(encoding="utf-8").strip() if desc_file.is_file() else script.get("caption", "")

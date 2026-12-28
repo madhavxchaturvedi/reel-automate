@@ -1,0 +1,20 @@
+# approved: false
+# category: house
+# situation: house-ac-remote-war
+# left: headshot_op
+# right: bhau
+# set: 10-living-room
+hook: AC 16 PE LOCK?!
+Headshot OP: Oye! AC solah pe hai, haath mat lagana!
+Aura Anna: Arre bhaava, kamre mein baraf jam rahi hai yaar!
+Headshot OP: Phone garam ho raha hai bro, thand chahiye! [stamp: GAMER LOGIC]
+Aura Anna: Toh phone fridge mein daal de, humein toh chhod!
+Headshot OP: Remote mere paas hai. Abhi solah pe set kiya! [card: REMOTE = POWER]
+Bhau: Oye bantai... cells toh subah se mere paas hain. [stamp: GG]
+Headshot OP (shocked): Kya?! Toh AC kitne pe chal raha hai?!
+Bhau: Chaubis pe hai. Solah sirf tera vehem hai.
+
+--- description
+AC remote war | Hinglish comedy
+Aapke ghar mein AC ka remote kiske kabze mein rehta hai? Usko tag karo.
+#housecomedy #roommates #hinglishcomedy #desicomedy #vibekhor

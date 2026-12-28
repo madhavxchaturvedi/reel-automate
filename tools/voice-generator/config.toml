@@ -39,19 +39,14 @@ extra_speech_slack = 1.5
 revoice_max_requests = 3
 
 [voice]
-# Speed-up after generation, pitch kept (ffmpeg atempo). The user liked the casting samples at 1.25x (2026-10-29).
-speed = 1.25
-# Instead of a fixed speed: aim the finished voice at this many words per second (2.5 at 1.25x gave ~3.4, which the
-# user liked; gemini-3.8-flash-tts talks slower, so it gets more speed-up), kept within min/max.
-# 2026-12-01: 3.4 w/s (~204 wpm) on top of a "1.4x" direction was a double speed-up: rushed, flat, no pauses (the user:
-# "vo feel nahi aa rahi"). Natural lively Hinglish is ~2.7-3 w/s, so the voice is now barely touched after Gemini.
-# 2026-12-06: the 5 and 6 Dec reels came out at 3.0 w/s with no speed-up, plus a 0.26-0.5 s pause after every line
-# (3-4.4 s of a 33 s reel). The user: "pace thoda slow". Now ~1.1x and pauses cut to max_gap, ~3.5 w/s finished.
-target_wps = 3.3
+speed = 1.0
+target_wps = 0
 min_speed = 1.0
-max_speed = 1.15
-# Pauses longer than this (s) are cut down to it; quieter than gap_threshold_db counts as a pause.
-max_gap = 0.12
+max_speed = 1.0
+# Only trim long dead silences (> 0.30s); keep natural micro-breaths and comedic beats intact.
+max_gap = 0.30
+tts_devanagari = true
+trailing_pad = 0.35
 # Pairs of character ids never asked for in one TTS request in a 3-character reel (modes/fix.toml sets one).
 apart = []
 gap_threshold_db = -35
@@ -61,7 +56,7 @@ sample_rate = 48000
 # Sent before the per-character notes.
 # Hinglish with Indian accents (user, 2026-10-30: a Hinglish version beat the American English one side by side).
 # 2026-12-01: was "fast, punchy ... about 1.4x normal speech": with the atempo speed-up on top it sounded read, not spoken.
-direction = "Perform this as a real conversation between two people in natural Hinglish, the way young urban Indians talk, mixing Hindi and English, with natural Indian accents. Talk at a natural, lively pace, never rushed: let the energy change from line to line (nervous, smug, deadpan, panicked, relieved), pause for a beat before and after a punchline, react to what the other person just said, and breathe like a person. Fillers like arre, yaar, haan, matlab are said casually, not read out. The two voices must sound clearly different."
+direction = "Perform this as natural, high-energy Indian Hinglish sitcom banter between college roommates—NOT a narrator or assistant voice. Use real conversational pitch swings, exasperation, street slang swagger, and natural micro-breaths. React to what the other person just said."
 # Per-line models: added to a shocked line's tags.
 shocked_tag = "[shocked]"
 # Added for lines the script marks as shocked ({lines} is replaced by the quoted lines).
@@ -135,32 +130,44 @@ tag = "[Hinglish, Indian accent, older man, slightly raspy, lecturing]"
 [characters.sur_saab]
 label = "SurSaab"
 voice = "Algenib"
-notes = "Sur Saab: soft, dramatic singer voice, melodic and emotional, turns everyday moments into theatre."
+notes = "Sur Saab: smooth, melodramatic, theatrical Indian indie-singer who turns every minor moment into high emotion."
 tag = "[Hinglish, Indian accent, soft, dramatic, melodic]"
+style = "melodramatic, theatrical"
 
 [characters.aura_anna]
 label = "AuraAnna"
-voice = "Sadachbia"
-notes = "Aura Anna: young Pune street rapper, quick energetic delivery, hype and curious, Pune slang."
+voice = "voice_91tjwfjvua1i"
+fallback_voice = "Sadachbia"
+notes = "Aura Anna: expressive, annoyed, teasing Marathi-Hindi roommate with clear sarcastic pitch rise-and-fall."
 tag = "[Hinglish, Pune slang, quick, energetic, hype]"
+style = "annoyed, sarcastic, teasing"
 
 [characters.headshot_op]
 label = "HeadshotOP"
-voice = "Puck"
-notes = "Headshot OP: fast, punchy Indian gamer-streamer voice, impatient and competitive, game-lobby energy."
+voice = "voice_po5i73f01lag"
+fallback_voice = "Puck"
+notes = "Headshot OP: easily triggered, defensive, fast-talking Indian gamer bro. On shocked lines: sudden vocal spike, genuine disbelief and panic, never calm."
 tag = "[Hinglish, Indian accent, fast, competitive, excited]"
+style = "defensive, medium-slow, clear words"
+shocked_style = "shocked, clear words, medium pace"
 
 [characters.headshot_op_right]
 label = "HeadshotOPR"
-voice = "Puck"
-notes = "Headshot OP: fast, punchy Indian gamer-streamer voice, impatient and competitive, game-lobby energy."
+voice = "voice_po5i73f01lag"
+fallback_voice = "Puck"
+notes = "Headshot OP: easily triggered, defensive, fast-talking Indian gamer bro. On shocked lines: sudden vocal spike, genuine disbelief and panic, never calm."
 tag = "[Hinglish, Indian accent, fast, competitive, excited]"
+style = "defensive, medium-slow, clear words"
+shocked_style = "shocked, clear words, medium pace"
 
 [characters.bhau]
 label = "Bhau"
-voice = "Orus"
-notes = "Bhau: senior Pune rapper, dry deadpan low-energy delivery, unbothered, short 4-7 word punchlines."
+voice = "voice_rl68hg3gnrds"
+fallback_voice = "Orus"
+notes = "Bhau: deep, gravelly, conversational, deadpan Pune senior rapper swagger—identical low, unbothered vocal tone on EVERY line."
 tag = "[Hinglish, Pune slang, dry, deadpan, unbothered]"
+style = "deep, conversational, deadpan, unbothered"
+ignore_delivery = true
 
 [characters.malhotra]
 label = "Malhotra"

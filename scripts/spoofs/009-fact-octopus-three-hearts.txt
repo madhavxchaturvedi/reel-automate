@@ -1,21 +1,26 @@
 # approved: true
 # category: fact
 # situation: fact-octopus-three-hearts
-# source: https://en.wikipedia.org/wiki/Octopus
+# source: https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/
 # left: sur_saab
 # right: bhau
 # set: 14-college-canteen
 hook: TEEN DIL AUR NEELA KHOON
-Sur Saab: Mera dil sabse bada hai!
-Aura Anna: Lay bhari! Par octopus se bada hai kya?
+Sur Saab: Mera dil sabse bada!
+Aura Anna: Lay bhari! Octopus se bada hai kya?
 Sur Saab: Machhli se compare mat kar, feelings samajh!
-Bhau (calm): Octopus ke teen dil, neela khoon. [card: 3 Hearts, Blue Blood]
-Sur Saab (shocked): Teen dil?! Mera toh ek nahi sambhalta!
-Aura Anna: Aur tairte waqt uska ek dil rukta! [stamp: BIOLOGY OP]
-Bhau: Tum dono ke paas ek bhi nahi.
+Bhau: Octopus ke teen dil hote hain. [card: 3 dil, neela khoon]
+Sur Saab (shocked): Teen dil?! Mera ek nahi sambhalta!
+Aura Anna: Uska khoon bhi neela hota hai, bhaava!
+Sur Saab: Neela khoon? Yeh toh mujhse bada shayar hai!
+Aura Anna: Tairte waqt toh uska ek dil ruk jata hai! [stamp: BIOLOGY OP]
+Sur Saab (shocked): Dil ruk jata hai?! Bilkul mere jaisa!
+Bhau: Tera toh "seen" pe rukta hai.
+Sur Saab: Bhau, yeh baat seedhi dil pe lagi.
+Aura Anna: Shukar kar ek hi hai, teen hote toh teeno toot jaate!
 
 --- description
 Octopus ke 3 dil aur neela khoon | Fact Hinglish comedy
-Octopus ke paas teen dil aur copper-based neela khoon hota hai, aur tairte waqt uska main dil ruk jata hai!
+Octopus ke teen dil hote hain aur khoon neela. Tairte waqt uska main dil dhadakna band kar deta hai.
 Ye fact pehli baar suna toh share karo!
-#amazingfacts #facts #hinglishcomedy #desicomedy #vibekhor
+#amazingfacts #facts #hinglishcomedy #desicomedy #vibekhorr

@@ -5,17 +5,20 @@
 # right: aura_anna
 # set: 09-bedroom-night
 hook: 2 BAJE NOODLES CHORI
-Sur Saab: Do baje, sab soye hain.
-Aura Anna: Bhava, khushboo ne jaga diya! Ek chammach!
+Sur Saab: Do baje, sab soye.
+Aura Anna: Bhaava, khushboo ne jaga diya! Ek chammach!
 Sur Saab: Yeh noodles nahi, meri tanhai hai!
-Aura Anna: Tanhai mein extra masala? Lay bhari!
-Sur Saab: Theek hai, sirf ek chammach.
-Aura Anna: Haan bhai, chhota sa bite...
+Aura Anna: Tanhai mein extra masala aur anda? Lay bhari!
+Sur Saab: Theek hai, sirf ek chammach. Kasam kha!
+Aura Anna: Kasam se, chhota sa bite bhaava.
 Sur Saab (shocked): Oye! Yeh chammach nahi, karchhi hai! [stamp: KHEL KHATAM]
-Bhau (calm): Bartan kaun dhoyega, woh bolo. [card: ROOMMATE TAX]
-Sur Saab: Khaaya usne... aur dhoyenge hum.
+Aura Anna: Maine chammach bola, size kab bola?
+Sur Saab: Bhau, insaaf karo, mera bowl lut gaya!
+Bhau: Noodles kiske dabbe se nikale the?
+Sur Saab (shocked): Woh... dabbe pe naam dhundhla tha.
+Bhau: Mera tha. Bartan bhi dhona. [card: ROOMMATE TAX]
 
 --- description
 Raat ke do baje wala roommate tax | Hinglish comedy
 "Sirf ek chammach" bolne wale dost ko tag karo.
-#housecomedy #hostellife #hinglishcomedy #desicomedy #vibekhor
+#housecomedy #hostellife #hinglishcomedy #desicomedy #vibekhorr

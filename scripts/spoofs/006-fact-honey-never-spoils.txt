@@ -1,22 +1,26 @@
 # approved: true
 # category: fact
 # situation: fact-honey-never-spoils
-# source: https://en.wikipedia.org/wiki/Honey
+# source: https://www.healthline.com/nutrition/does-honey-go-bad
 # left: sur_saab
 # right: bhau
 # set: 10-living-room
 hook: SHAHAD EXPIRE HOTA HAI?
-Sur Saab: Paanch saal purana shahad hai!
-Aura Anna: Bhava, pet ka lobby lock hoga! Fek isko!
-Sur Saab: Yeh suron ka amrit hai, kabhi nahi sadta!
-Bhau (calm): Pure shahad mein paani aur acidity kam. [card: Sealed honey: no expiry]
-Sur Saab: Dekha? Mera purana shahad bilkul pure hai!
-Aura Anna: Par dhakkan toh khula hai, bhava...
-Sur Saab (shocked): Kya?! Matlab yeh ferment ho gaya?! [stamp: KHULA DABBA]
-Bhau: Naya le aa, sur laga.
+Sur Saab: Paanch saal purana shahad!
+Aura Anna: Bhaava, yeh shahad hai ya khandaani virasat? Fek isko!
+Sur Saab: Suron ka amrit hai, kabhi nahi sadta!
+Aura Anna: Tera gaana sunke toh amrit bhi sad jaye!
+Sur Saab: Bhau, batao, kalakaar ki baat sahi hai na?
+Bhau: Paani kam, acidity zyada hoti hai.
+Sur Saab: Dekha? Science bhi mere saath gaati hai!
+Bhau: Sealed pure shahad saalon chalta hai. [card: Sealed shahad: saalon chalta]
+Aura Anna: Par iska dhakkan toh do mahine se khula hai.
+Sur Saab (shocked): Kya?! Isliye andar se sur nikal rahe?! [stamp: KHULA DABBA]
+Bhau: Nami mili toh ferment hua. Fek.
+Aura Anna: Suron ka amrit ab khatta ho gaya, bhaava!
 
 --- description
-Kya shahad kabhi kharab nahi hota? | Fact Hinglish comedy
-Sealed pure honey mein kam moisture aur acidity hoti hai, par khula chhodo toh moisture pakadke ferment ho sakta hai.
+Kya shahad kabhi kharab nahi hota?
+Sealed pure shahad mein moisture kam aur acidity zyada hoti hai. Khula chhodo toh hawa ki nami se ferment ho sakta hai.
 Ye fact pehli baar suna toh share karo!
-#didyouknow #facts #hinglishcomedy #desicomedy #vibekhor
+#didyouknow #facts #hinglishcomedy #desicomedy #vibekhorr

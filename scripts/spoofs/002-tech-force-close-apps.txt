@@ -1,4 +1,4 @@
-# approved: true
+# approved: false
 # category: tech
 # situation: tech-force-close-apps
 # source: https://support.apple.com/en-us/109359
@@ -6,16 +6,21 @@
 # right: bhau
 # set: 05-startup-brick
 hook: SAARE APPS BAND KARTE HO?
-Headshot OP: Ruk, apps band kar lun!
-Aura Anna: Din mein kitni baar karta hai?
-Headshot OP: Pachaas baar. Battery bachani hai bro!
-Bhau (calm): Phir charger pe kyun chipka hai? [stamp: BUSTED]
-Headshot OP (shocked): Woh alag scene hai, bantai!
-Bhau: Apple bolta hai, app atke tabhi band. [card: Hang ho tabhi close]
-Aura Anna: Pachaas baar swipe... sab bekaar! Vishay hard!
+Headshot OP: Ruk, apps saaf karne de!
+Aura Anna: Bhaava, din mein kitni baar karta hai?
+Headshot OP: Pachaas baar bro! Battery double chalti hai.
+Bhau: Phir charger pe kyun chipka hai? [stamp: BUSTED]
+Headshot OP (shocked): Arre, charger se emotional attachment hai!
+Aura Anna: Emotional? Khana khate waqt bhi swipe karta hai!
+Headshot OP: Haan, kal chalta game bhi swipe ho gaya!
+Aura Anna: Matlab mehnat bhi teri, nuksaan bhi tera!
+Headshot OP: Bhau, bol na, main sahi hoon!
+Bhau: Apple bolta, app atke tabhi band kar. [card: Hang ho tabhi close]
+Headshot OP (shocked): Toh mere pachaas swipe ka kya?
+Bhau: Ungli ki exercise ho gayi.
 
 --- description
 Apps swipe karke band karna zaroori hai?
 iPhone ke liye Apple kehta hai: app tabhi band karo jab woh respond na kare.
 Us dost ko bhejo jo din bhar apps saaf karta hai.
-#techfacts #smartphonetips #hinglishcomedy #desicomedy #vibekhor
+#techfacts #smartphonetips #hinglishcomedy #desicomedy #vibekhorr

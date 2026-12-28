@@ -485,7 +485,6 @@ def make_overlay(script: dict, timeline: dict, cfg: dict, busy: list[tuple[float
     # line's last word, "[rewind]" after the line, "[card: X]" the line to copy from its line to the end
     by_index = {ln.get("index"): ln for ln in lines}
     green = o.get("ok_color", "#2E9E44")
-    copy_from = None
     for i, sl in enumerate(script["lines"]):
         tl = by_index.get(i)
         if not tl:
@@ -493,6 +492,9 @@ def make_overlay(script: dict, timeline: dict, cfg: dict, busy: list[tuple[float
         last = tl["words"][-1]["start"] if tl.get("words") else tl["start"]
         at, until = stamp_span(tl, lines, last, o.get("cue_stamp_hold", 1.6), o.get("cue_stamp_min", 1.0),
                                cfg.get("characters", {}).get("lead", 0.12))
+        if i < len(script["lines"]) - 1 and tl.get("end") is not None:
+            until = min(until, float(tl["end"]))
+            at = max(float(tl["start"]), min(at, until - min(o.get("cue_stamp_min", 1.0), max(0.3, until - float(tl["start"])))))
         for key, color, sound in (("stamp", None, "wrong"), ("ok", green, "ding")):
             if sl.get(key):
                 lbl = ass_text(sl[key].upper())
@@ -512,14 +514,20 @@ def make_overlay(script: dict, timeline: dict, cfg: dict, busy: list[tuple[float
                     f"\\t(0,500,\\frz-360)\\fad(60,150)}}{ass_text(o.get('rewind_text', '<< PHIR SE'))}")
             events.append(f"Dialogue: 4,{ass_time(t)},{ass_time(t + 0.9)},stamp,,0,0,0,,{text}")
             cues.append(("rewind", t))
-        if sl.get("card") and copy_from is None:
-            copy_from = tl["start"]
-            per = max(12, int((v["width"] - 200) / (o.get("copy_size", 66) * 0.5)))
+        if sl.get("card"):
+            card_start = tl["start"]
+            per = max(14, int((v["width"] - 220) / (o.get("copy_size", 56) * 0.54)))
             body = "\\N".join(textwrap.wrap(ass_text(sl["card"]), per))
-            stop_at = lines[-1]["end"] + 2.0
-            events.append(f"Dialogue: 2,{ass_time(copy_from)},{ass_time(stop_at)},copy,,0,0,0,,{{\\fad(150,0)}}{body}")
-            cues.append(("pop", copy_from))
-            job_times.append((copy_from - 0.1, stop_at))  # the topic tag steps aside for it
+            is_final = (i == len(script["lines"]) - 1)
+            if is_final:
+                stop_at = lines[-1]["end"] + 2.0
+            else:
+                nxt_tl = by_index.get(i + 1)
+                stop_at = nxt_tl["start"] if nxt_tl else tl["end"] + 0.15
+                stop_at = max(tl["end"], stop_at)
+            events.append(f"Dialogue: 2,{ass_time(card_start)},{ass_time(stop_at)},copy,,0,0,0,,{{\\fad(150,120)}}{body}")
+            cues.append(("pop", card_start))
+            job_times.append((card_start - 0.1, stop_at))  # the topic tag steps aside only while the card is up
     # topic tag: after the hook card, the same words stay small at the top until the end (2026-11-16). YouTube's Shorts
     # shelf shows a frame it picks itself, never the thumbnail we set, so every frame should say what the Short is about;
     # a viewer who lands mid-reel learns it too. It steps aside while a job card uses the same spot.
@@ -604,6 +612,8 @@ def sound_inputs(cfg: dict, base: Path, turns: list[dict], cues: list[tuple[str,
                  script: dict | None = None) -> list[tuple[Path, float, float]]:
     """(file, start time, gain dB) for every sound effect and the music bed whose file exists. Missing files are skipped."""
     a = cfg.get("audio", {})
+    if not a.get("enabled", True):
+        return []
     sfx_dir = (base / a.get("sfx_dir", "")).resolve()
     out, missing = [], set()
 
@@ -741,6 +751,19 @@ def render(ffmpeg: str, folder: Path, clip: Path, offset: float, total: float, o
     # relative to the reel's folder (ffmpeg runs there): a Windows drive colon breaks the filter syntax even escaped
     fontsdir = (":fontsdir=" + Path(os.path.relpath(fonts_dir, folder)).as_posix()) if fonts_dir else ""
     subs = f"subtitles=captions.ass{fontsdir}" + (f",subtitles={overlay_ass}{fontsdir}" if overlay_ass else "")
+    ov = cfg.get("overlay", {})
+    logo_file = ov.get("logo_file", "")
+    logo_path = Path(logo_file) if logo_file else None
+    if logo_path and logo_path.is_file():
+        li = 2 + len(overlays) + len(panels) + len(sounds) + (1 if room else 0)
+        cmd += ["-loop", "1", "-framerate", str(v["fps"]), "-t", f"{total:.3f}", "-i", str(logo_path)]
+        lw = int(ov.get("logo_width", 84))
+        ly = int(ov.get("logo_y", 40))
+        lx = (v["width"] - lw) // 2
+        op = float(ov.get("logo_opacity", 0.5))
+        chain.append(f"[{li}:v]scale={lw}:-1,format=rgba,colorchannelmixer=aa={op:.2f}[logo]")
+        chain.append(f"[{last}][logo]overlay=x={lx}:y={ly}:shortest=1[withlogo]")
+        last = "withlogo"
     chain.append(f"[{last}]{subs},format=yuv420p[vout]")
     a = cfg.get("audio", {})
     duck = a.get("music_duck", True) and any(t < 0 for _, t, _ in sounds)
@@ -765,9 +788,9 @@ def render(ffmpeg: str, folder: Path, clip: Path, offset: float, total: float, o
             chain.append(f"[{k}:a]adelay={int(t * 1000)}:all=1,volume={gain}dB,aresample=48000,apad,atrim=0:{total:.3f}[s{j}]")
         mix.append(f"[s{j}]")
     if sounds:
-        chain.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first,loudnorm=I=-14.2:TP=-1.6:LRA=9,alimiter=limit=0.83:level=false[aout]")
+        chain.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first,loudnorm=I=-14.0:TP=-1.6:LRA=9,alimiter=limit=0.83:level=false[aout]")
     else:
-        chain.append("[voice]loudnorm=I=-14.2:TP=-1.6:LRA=9,alimiter=limit=0.83:level=false[aout]")
+        chain.append("[voice]loudnorm=I=-14.0:TP=-1.6:LRA=9,alimiter=limit=0.83:level=false[aout]")
     part = folder / "reel.part.mp4"
     cmd += ["-filter_complex", ";".join(chain), "-map", "[vout]", "-map", "[aout]", "-t", f"{total:.3f}",
             "-c:v", "libx264", "-preset", v["preset"], "-crf", str(v["crf"]), "-r", str(v["fps"]),

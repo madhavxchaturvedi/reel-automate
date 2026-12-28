@@ -2,20 +2,26 @@
 # category: tech
 # situation: tech-public-wifi-https
 # source: https://support.google.com/chrome/answer/95464
+# also: https://www.eff.org/deeplinks/2018/09/esni-privacy-protecting-upgrade-https
 # left: sur_saab
 # right: bhau
 # set: 03-reception-lobby
 hook: INCOGNITO MEIN SAFE HO?
-Sur Saab: Free WiFi, aur incognito on!
-Aura Anna: Chhup ke kya dekh raha, bhava?
-Sur Saab: Breakup ke gaane. Kisi ko nahi pata.
-Bhau (calm): WiFi wale ko site dikhti hai.
+Sur Saab: Free WiFi, incognito on!
+Aura Anna: Chhup ke kya dekh raha hai, bhaava?
+Sur Saab: Breakup ke gaane. Duniya ko pata nahi chalega.
+Bhau: Sirf tere phone se history gayab.
+Sur Saab (shocked): Aur yeh cafe ka WiFi wala?
+Bhau: WiFi wale ko site dikhti hai.
 Sur Saab (shocked): Kya?! Meri poori sad playlist?!
-Bhau: Site ka naam. HTTPS pe andar nahi. [card: Incognito: bas phone history off]
-Aura Anna: Site ka naam hi "rona dot com" hai! [stamp: IZZAT GAYI]
+Aura Anna: Woh counter wala isliye tujhe dekh ke ro raha!
+Sur Saab: Usko mere gaane ke naam bhi pata hain?
+Bhau: Site ka naam. HTTPS andar chhupata. [card: Incognito: bas phone history off]
+Sur Saab: Shukar hai, andar ka dard mera hi raha.
+Aura Anna: Par site ka naam hi "rona dot com" hai! [stamp: IZZAT GAYI]
 
 --- description
 Incognito aapko WiFi se invisible nahi banata.
 Network wala dekh sakta hai ki aap kis site par gaye. HTTPS page ke andar ka content chhupata hai.
 Us dost ko bhejo jo incognito ko invisibility cloak samajhta hai.
-#cybersecurity #techtips #hinglishcomedy #desicomedy #vibekhor
+#cybersecurity #techtips #hinglishcomedy #desicomedy #vibekhorr

@@ -27,6 +27,9 @@ env:
   YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
   YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
   YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+  SMTP_USER: ${{ secrets.SMTP_USER }}
+  SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+  REPORT_TO: ${{ secrets.REPORT_TO }}
 
 jobs:
   reel:
@@ -68,3 +71,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add content/posted-spoofs.json
           git diff --cached --quiet || (git commit -m "chore: record posted spoof reel" && git push)
+
+      - name: Send daily Vibekhor report email
+        if: always() && inputs.dry_run != true
+        run: python tools/spoof_insights.py --email

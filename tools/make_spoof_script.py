@@ -164,6 +164,10 @@ def lint_script(raw_text: str, banks: dict, chars: dict) -> list[str]:
     if not (rules["min_lines"] <= len(lines) <= rules["max_lines"]):
         errors.append(f"must have {rules['min_lines']}-{rules['max_lines']} spoken lines (got {len(lines)})")
 
+    total_words = sum(len(ln["text"].split()) for ln in lines)
+    if total_words > rules.get("max_words", 85):
+        errors.append(f"too many words ({total_words}; max {rules.get('max_words', 85)})")
+
     max_first = rules.get("max_first_line_words", 5)
     if lines:
         first_wc = len(lines[0]["text"].split())

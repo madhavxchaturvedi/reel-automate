@@ -23,7 +23,7 @@ max_bitrate = "4M"
 preset = "medium"
 audio_bitrate = "192k"
 # Seconds of background after the last word, so the reel doesn't cut off mid-breath.
-tail = 0.3
+tail = 0.35
 
 [background]
 # A still image (relative to this file) instead of the gameplay clips, slowly zoomed in by still_zoom over the reel.
@@ -84,7 +84,7 @@ bleed = 0.3
 # The first speaker is already on screen at frame 0 instead of sliding in (an empty first frame loses the viewer).
 first_in_place = true
 # Slide in/out time, and how early a character starts sliding in before its first word, in seconds.
-slide = 0.25
+slide = 0.12
 lead = 0.12
 # Image per expression in the script (file names in the pack, without .png).
 normal = "talk"
@@ -129,9 +129,9 @@ steps = true
 steps_size = 60
 steps_top = 470
 # Stamps: a spoken word slams a big rotated label onto the middle of the frame.
-stamp_size = 150
+stamp_size = 114
 stamp_color = "#E53935"
-stamp_y = 780
+stamp_y = 535
 stamp_angle = 12
 stamp_hold = 1.0
 # The fix format's script cues (2026-12-12): how long a "[stamp: ...]" / "[ok: ...]" stamp stays, the green of an ok
@@ -141,8 +141,12 @@ cue_stamp_hold = 1.6
 cue_stamp_min = 1.0
 ok_color = "#2E9E44"
 rewind_text = "<< PHIR SE"
-copy_size = 66
-parody_label = ""
+copy_size = 56
+parody_label = "vibekhorr"
+logo_file = ""
+logo_opacity = 0.5
+logo_width = 84
+logo_y = 40
 
 [overlay.stamps]
 rejected = "REJECTED"
@@ -165,6 +169,7 @@ hold = 1.5
 
 # Sound. Files are optional: a missing one is skipped with a note. Royalty-free files go in these folders.
 [audio]
+enabled = true
 sfx_dir = "../../public/sfx"
 music_dir = "../../public/music"
 sfx_gain_db = -8

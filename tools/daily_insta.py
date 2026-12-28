@@ -140,6 +140,14 @@ def main() -> None:
         desc = script.read_text(encoding="utf-8").split("--- description", 1)[1].strip()
         (folder / "description.txt").write_text(desc + "\n", encoding="utf-8")
 
+    import vibekhor_captions as vc
+    pc = vc.for_folder(folder)
+    if pc:
+        errs = vc.validate_platform_captions(pc)
+        if errs:
+            sys.exit(f"Invalid platform captions for {slug}: {'; '.join(errs)}")
+        (folder / "platform_captions.json").write_text(json.dumps(pc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     # Mandatory quality gate
     subprocess.run([sys.executable, str(ROOT / "check.py"), "--folder", str(folder)], check=True, cwd=ROOT)
 

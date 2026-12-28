@@ -3,18 +3,23 @@
 # situation: house-duty-swap
 # left: headshot_op
 # right: bhau
-# set: 03-reception-lobby
+# set: 10-living-room
 hook: BARTAN KAUN DHOYEGA AAJ?
-Headshot OP: Aaj bartan kaun dhoyega?
-Sur Saab: Aaj riyaz hai, saabun se haath kharab!
+Headshot OP: Bartan aaj tu dhoyega!
+Sur Saab: Riyaz hai, saabun se mere haath kharab honge!
 Headshot OP: Scrims hain bro, thumb injury ho jayegi!
-Sur Saab: Chalo toss! Jo haara, poora sink saaf! [stamp: TOSS TIME]
-Bhau (calm): Maid kal aayi thi, tumne bhagaya.
-Headshot OP (shocked): Usko kyun?! Aur aaj ka sink?!
-Bhau: Ab khud maanjho, dono champions. [card: SCENE SORTED]
+Sur Saab: Tera thumb chips ke packet mein theek chalta hai!
+Headshot OP: Aur tera haath biryani mein kharab nahi hota?
+Sur Saab: Biryani kala hai, bartan sirf saza hai!
+Headshot OP: Chalo toss! Jo haara, poora sink saaf! [stamp: TOSS TIME]
+Sur Saab: Sikka mera, aur dono taraf head hai.
+Headshot OP (shocked): Cheater! Isliye har baar main haarta tha?!
+Bhau: Landlord aa raha. Das minute mein.
+Sur Saab (shocked): Kya?! Sink se toh badboo ka concert chal raha!
+Bhau: Toss mein tum dono haare. [card: SCENE SORTED]
 
 --- description
 Bartan dhone ka bahana | Hinglish house comedy
-Riyaz aur gaming scrims ke naam pe dono ne kaam taala, Bhau ne poori game palat di.
+Riyaz aur scrims ke naam pe dono ne kaam taala, phir landlord ki khabar aa gayi.
 Aapke ghar mein sabse bada kaamchor kaun hai? Tag karo!
-#housecomedy #roommates #hinglishcomedy #desicomedy #vibekhor
+#housecomedy #roommates #hinglishcomedy #desicomedy #vibekhorr

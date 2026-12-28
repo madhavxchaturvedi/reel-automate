@@ -1,21 +1,26 @@
 # approved: true
 # category: tech
 # situation: tech-5g-battery-drain
-# source: https://support.apple.com/en-us/108383
+# source: https://support.apple.com/108383
 # left: headshot_op
 # right: bhau
 # set: 09-bedroom-night
 hook: 5G BATTERY KYUN KHATA HAI?
-Headshot OP: Subah se battery 10 percent!
-Aura Anna: Kamre mein 5G ek dandi aa raha, bhava?
-Headshot OP: Haan, par 5G On rakha hai, pro speed!
-Bhau (calm): Kam signal pe 5G battery peeta. [stamp: 1 DANDI 5G]
-Headshot OP (shocked): Toh main 5G hi band kar dun kya?!
-Bhau: 5G Auto rakh, zaroorat pe chalega. [card: Use 5G Auto mode]
-Aura Anna: Aap 5G On rakhte ho ya Auto? Comment karo!
+Headshot OP: Dopahar mein hi 10 percent?!
+Aura Anna: Bhaava, raat bhar charge nahi kiya kya?
+Headshot OP: Kiya tha! Phone hi bewafa nikla mera!
+Aura Anna: Settings dikha. Yeh 5G On kyun rakha hai?
+Headshot OP: Kyunki pro player ko hamesha full speed chahiye!
+Bhau: 5G On zyada battery kha sakta hai. [stamp: 5G ON]
+Headshot OP (shocked): Toh main 5G hamesha ke liye band karun?!
+Bhau: Auto rakh. Zaroorat pe hi 5G. [card: iPhone: 5G Auto mode]
+Headshot OP: Matlab phone khud decide karega speed kab chahiye?
+Bhau: Haan. Tere bharose nahi chhod sakta.
+Headshot OP (shocked): Yeh phone mujhse zyada samajhdaar nikla?!
+Aura Anna: Kam se kam ghar mein kuch toh smart hai!
 
 --- description
-5G se battery jaldi khatam kyun hoti hai? | Tech tip Hinglish
-Weak 5G signal pe phone zyada power lagata hai. Apple guide ke hisaab se 5G Auto zaroorat padne par hi 5G use karta hai.
-Apne dost ko bhejo jiska phone dopahar se pehle dead ho jata hai!
-#techhindi #battery #hinglishcomedy #desicomedy #vibekhor
+5G se battery jaldi khatam kyun hoti hai? | iPhone tip
+Apple ke hisaab se "5G On" battery life kam kar sakta hai. "5G Auto" tab LTE pe switch karta hai jab 5G se khaas fayda na ho.
+Aap 5G On rakhte ho ya Auto? Comment karo!
+#techhindi #battery #hinglishcomedy #desicomedy #vibekhorr

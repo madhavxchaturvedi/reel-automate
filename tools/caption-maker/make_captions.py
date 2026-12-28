@@ -241,18 +241,27 @@ def chunks_of(timeline: dict, c: dict) -> list[dict]:
     out = []
     for ln in timeline["lines"]:
         cur: list[dict] = []
+        line_chunks: list[dict] = []
         for w in ln["words"]:
             cur.append(w)
             if len(cur) >= c["max_words"] or re.search(r"[.,!?;:]$", w["word"]):
-                out.append({"speaker": ln["speaker"], "words": cur})
+                line_chunks.append({"speaker": ln["speaker"], "words": cur, "line_end": ln["end"], "is_line_end": False})
                 cur = []
         if cur:
-            out.append({"speaker": ln["speaker"], "words": cur})
+            line_chunks.append({"speaker": ln["speaker"], "words": cur, "line_end": ln["end"], "is_line_end": False})
+        if line_chunks:
+            line_chunks[-1]["is_line_end"] = True
+            out.extend(line_chunks)
     for k, ch in enumerate(out):
         ch["start"] = ch["words"][0]["start"]
         ch["end"] = ch["words"][-1]["end"]
+        if ch["is_line_end"]:
+            ch["end"] = max(ch["end"], ch["line_end"])
         nxt = out[k + 1]["words"][0]["start"] if k + 1 < len(out) else None
-        if nxt is not None and nxt - ch["end"] < c["hold_gap"]:
+        if ch["is_line_end"] and ch["end"] - ch["start"] < 0.35:
+            target = ch["start"] + 0.35
+            ch["end"] = min(nxt, target) if nxt is not None else target
+        if nxt is not None and nxt - ch["end"] <= c["hold_gap"]:
             ch["end"] = nxt
     return out
 
@@ -289,7 +298,9 @@ def make_ass(timeline: dict, cfg: dict) -> str:
         for i, w in enumerate(ws):
             start = ch["start"] if i == 0 else w["start"]
             end = ws[i + 1]["start"] if i + 1 < len(ws) else ch["end"]
-            if end - start < 0.01:
+            if end - start < 0.04:
+                end = min(ch["end"], start + 0.04) if i + 1 < len(ws) else max(ch["end"], start + 0.04)
+            if end <= start:
                 continue
             text = " ".join(
                 f"{{\\c{hi}}}{clean(x['word'], c['uppercase'])}{{\\c{base}}}" if j == i else clean(x["word"], c["uppercase"])

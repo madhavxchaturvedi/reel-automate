@@ -5,7 +5,8 @@
 situation_cooldown_days = 30
 set_cooldown_days = 3
 min_lines = 6
-max_lines = 9
+max_lines = 12
+max_words = 85
 max_hook_words = 6
 max_first_line_words = 5
 max_words_per_line = 12

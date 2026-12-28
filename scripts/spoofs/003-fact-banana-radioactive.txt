@@ -7,15 +7,20 @@
 # set: 14-college-canteen
 hook: KELA RADIOACTIVE HAI?!
 Headshot OP: Chautha kela, full gym power!
-Aura Anna: Bhava, kela radioactive hota hai, pata hai?
+Aura Anna: Bhaava, kela radioactive hota hai, pata hai?
 Headshot OP (shocked): Kya?! Ab main andhere mein chamkunga?! [stamp: PANIC]
-Aura Anna: Potassium-40 hota hai. Alvida bro!
-Headshot OP (shocked): Bhau, mera phone bina dekhe format karna!
-Bhau (calm): Radiation roz sau kele jitna milta. [card: 100 kele ~ 1 din dose]
-Aura Anna: Kela safe hai, phone ka pata nahi.
+Aura Anna: Potassium-40 hota hai. Alvida bro, achha banda tha!
+Headshot OP: Bhau, mera phone bina dekhe format karna!
+Aura Anna: Pehle search history delete kar, phone baad mein!
+Headshot OP: Bhau, bolo na, mere paas kitna time hai?
+Bhau: Bahut hai. Aaram se rank push kar.
+Headshot OP: Matlab radiation wali baat jhooth thi?
+Bhau: Sach hai, hawa se zyada milta. [card: 100 kele ~ 1 din natural dose]
+Aura Anna: Kela safe hai, phone ka pata nahi!
+Headshot OP (shocked): Phone toh maine format kar diya!
 
 --- description
 Kela sach mein radioactive hota hai, par bahut hi kam.
 US EPA ke hisaab se lagbhag 100 kele ka dose US mein ek din ke natural radiation ke barabar hai.
 Jo dost roz kela khata hai, usko bhejo.
-#factsinhindi #sciencefacts #hinglishcomedy #desicomedy #vibekhor
+#factsinhindi #sciencefacts #hinglishcomedy #desicomedy #vibekhorr
