@@ -3,7 +3,7 @@ name: Daily Instagram Reel
 
 on:
   schedule:
-    - cron: "30 13 * * *"   # 19:00 IST daily
+    - cron: "17 13 * * *"   # 13:17 UTC = 6:47 PM IST daily
   workflow_dispatch:
     inputs:
       dry_run:
